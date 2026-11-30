@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>–Х–Љ—В–Є—Е–∞–љ –љ”Щ—В–Є–ґ–µ–ї–µ—А—Ц–љ—Ц“£ —В–∞–ї–і–∞—Г—Л</title>
+<title>Емтихан нәтижелерінің талдауы</title>
 <style>
 :root{
   color-scheme: light;
@@ -148,14 +148,14 @@ dialog .db{padding:16px 18px;overflow:auto}
 <header class="top">
   <div class="wrap">
     <div class="toprow">
-      <h1>–Х–Љ—В–Є—Е–∞–љ –љ”Щ—В–Є–ґ–µ–ї–µ—А—Ц–љ—Ц“£ —В–∞–ї–і–∞—Г—Л<small>–С–° (—Б—Л–љ–∞“Ы “∞–С–Ґ) –ґ”Щ–љ–µ –Я“Ъ–° (–њ”Щ–љ –±–Њ–є—Л–љ—И–∞ “Ы–Њ—А—Л—В—Л–љ–і—Л —Б—Л–љ–∞“Ы)</small></h1>
+      <h1>Емтихан нәтижелерінің талдауы<small>БС (сынақ ҰБТ) және ПҚС (пән бойынша қорытынды сынақ)</small></h1>
       <span class="note" id="modeInfo"></span>
-      <button class="btn primary admin-only" id="btnUpload">пЉЛ –§–∞–є–ї –ґ“ѓ–Ї—В–µ—Г</button>
-      <button class="btn" id="btnPick">рЯС§ –Ю“Ы—Г—И—Л–љ—Л —В–∞“£–і–∞—Г</button>
-      <button class="btn admin-only" id="btnFiles">–§–∞–є–ї–і–∞—А</button>
-      <button class="btn admin-only" id="btnSettings">–С–∞–њ—В–∞—Г–ї–∞—А</button>
-      <button class="btn admin-only" id="btnPublish" style="border-color:var(--accent);color:var(--accent)">рЯФТ –Ь“±“У–∞–ї—Ц–Љ–і–µ—А–≥–µ –ґ–∞—А–Є—П–ї–∞—Г</button>
-      <button class="btn teacher-only" id="btnLogout">–®—Л“У—Г</button>
+      <button class="btn primary admin-only" id="btnUpload">＋ Файл жүктеу</button>
+      <button class="btn" id="btnPick">👤 Оқушыны таңдау</button>
+      <button class="btn admin-only" id="btnFiles">Файлдар</button>
+      <button class="btn admin-only" id="btnSettings">Баптаулар</button>
+      <button class="btn admin-only" id="btnPublish" style="border-color:var(--accent);color:var(--accent)">🔒 Мұғалімдерге жариялау</button>
+      <button class="btn teacher-only" id="btnLogout">Шығу</button>
       <input type="file" id="fileInput" accept=".xlsx" multiple hidden>
     </div>
     <div class="maintabs" id="mainTabs"></div>
@@ -165,55 +165,55 @@ dialog .db{padding:16px 18px;overflow:auto}
 <main><div class="wrap" id="app"></div></main>
 <div id="tip"></div>
 
-<dialog id="dlgStudent"><div class="dh"><h2 id="stTitle"></h2><button data-close>вЬХ</button></div><div class="db" id="stBody"></div></dialog>
-<dialog id="dlgPublish"><div class="dh"><h2>–Ь“±“У–∞–ї—Ц–Љ–і–µ—А–≥–µ –ґ–∞—А–Є—П–ї–∞—Г</h2><button data-close>вЬХ</button></div><div class="db" id="pubBody"></div></dialog>
-<dialog id="dlgPick"><div class="dh"><h2>–Ю“Ы—Г—И—Л–љ—Л —В–∞“£–і–∞—Г</h2><button data-close>вЬХ</button></div><div class="db" id="pickBody"></div></dialog>
-<dialog id="dlgFiles"><div class="dh"><h2>–Ц“ѓ–Ї—В–µ–ї–≥–µ–љ —Д–∞–є–ї–і–∞—А</h2><button data-close>вЬХ</button></div><div class="db" id="filesBody"></div></dialog>
-<dialog id="dlgSettings"><div class="dh"><h2>–С–∞–њ—В–∞—Г–ї–∞—А</h2><button data-close>вЬХ</button></div><div class="db" id="setBody"></div></dialog>
+<dialog id="dlgStudent"><div class="dh"><h2 id="stTitle"></h2><button data-close>✕</button></div><div class="db" id="stBody"></div></dialog>
+<dialog id="dlgPublish"><div class="dh"><h2>Мұғалімдерге жариялау</h2><button data-close>✕</button></div><div class="db" id="pubBody"></div></dialog>
+<dialog id="dlgPick"><div class="dh"><h2>Оқушыны таңдау</h2><button data-close>✕</button></div><div class="db" id="pickBody"></div></dialog>
+<dialog id="dlgFiles"><div class="dh"><h2>Жүктелген файлдар</h2><button data-close>✕</button></div><div class="db" id="filesBody"></div></dialog>
+<dialog id="dlgSettings"><div class="dh"><h2>Баптаулар</h2><button data-close>✕</button></div><div class="db" id="setBody"></div></dialog>
 
 <script>
 "use strict";
-/* ================= –Ґ“±—А–∞“Ы—В—Л–ї–∞—А ================= */
+/* ================= Тұрақтылар ================= */
 const MAX = {os:10, ms:10, kt:20, prof:50, total:140};
-const SUBJ_NAMES = {os:'–Ю“Ы—Г —Б–∞—Г–∞—В—В—Л–ї—Л“У—Л', ms:'–Ь–∞—В–µ–Љ–∞—В–Є–Ї–∞–ї—Л“Ы —Б–∞—Г–∞—В—В—Л–ї—Л“Ы', kt:'“Ъ–∞–Ј–∞“Ы—Б—В–∞–љ —В–∞—А–Є—Е—Л'};
-const SUBJ_SHORT = {os:'–Ю–°', ms:'–Ь–°', kt:'“Ъ–Ґ'};
-const PROF_SHORT = {"–Ь–∞—В–µ–Љ–∞—В–Є–Ї–∞":"–Ь–∞—В–µ–Љ","–§–Є–Ј–Є–Ї–∞":"–§–Є–Ј–Є–Ї–∞","–•–Є–Љ–Є—П":"–•–Є–Љ–Є—П","–С–Є–Њ–ї–Њ–≥–Є—П":"–С–Є–Њ–ї","–У–µ–Њ–≥—А–∞—Д–Є—П":"–У–µ–Њ–≥—А","–Ш–љ—Д–Њ—А–Љ–∞—В–Є–Ї–∞":"–Ш–љ—Д–Њ—А–Љ","–Р“У—Л–ї—И—Л–љ —В—Ц–ї—Ц":"–Р“У—Л–ї—И","–Ф“ѓ–љ–Є–µ –ґ“ѓ–Ј—Ц —В–∞—А–Є—Е—Л":"–Ф–Ц–Ґ","“Ъ“±“Ы—Л“Ы –љ–µ–≥—Ц–Ј–і–µ—А—Ц":"“Ъ“±“Ы—Л“Ы","“Ъ–∞–Ј–∞“Ы ”Щ–і–µ–±–Є–µ—В—Ц":"“Ъ–∞–Ј.”Щ–і","“Ъ–∞–Ј–∞“Ы —В—Ц–ї—Ц":"“Ъ–∞–Ј.—В","–Ю—А—Л—Б —В—Ц–ї—Ц":"–Ю—А—Л—Б —В","–®—Л“У–∞—А–Љ–∞—И—Л–ї—Л“Ы –µ–Љ—В–Є—Е–∞–љ":"–®—Л“У–∞—А–Љ"};
+const SUBJ_NAMES = {os:'Оқу сауаттылығы', ms:'Математикалық сауаттылық', kt:'Қазақстан тарихы'};
+const SUBJ_SHORT = {os:'ОС', ms:'МС', kt:'ҚТ'};
+const PROF_SHORT = {"Математика":"Матем","Физика":"Физика","Химия":"Химия","Биология":"Биол","География":"Геогр","Информатика":"Информ","Ағылшын тілі":"Ағылш","Дүние жүзі тарихы":"ДЖТ","Құқық негіздері":"Құқық","Қазақ әдебиеті":"Қаз.әд","Қазақ тілі":"Қаз.т","Орыс тілі":"Орыс т","Шығармашылық емтихан":"Шығарм"};
 const shortLbl = s => SUBJ_SHORT[s]||PROF_SHORT[s]||s;
 const DEFAULT_TH = {total:50, os:3, ms:3, kt:3, prof:2};
 const LS_DATA='emtihan-taldau-data-v1', LS_TH='emtihan-taldau-th-v1', LS_LV='emtihan-taldau-lv-v1';
-// –Ф–µ“£–≥–µ–є–ї–µ—А: [–ґ–∞“Ы—Б—Л –і–µ“£–≥–µ–є–і—Ц“£ –µ“£ —В”©–Љ–µ–љ–≥—Ц –±–∞–ї—Л, –Њ—А—В–∞—И–∞ –і–µ“£–≥–µ–є–і—Ц“£ –µ“£ —В”©–Љ–µ–љ–≥—Ц –±–∞–ї—Л]; goal вАФ –Ї–µ–ї–µ—Б—Ц –µ–Љ—В–Є—Е–∞–љ“У–∞ –Љ–∞“Ы—Б–∞—В “Ы–∞–і–∞–Љ—Л
+// Деңгейлер: [жақсы деңгейдің ең төменгі балы, орташа деңгейдің ең төменгі балы]; goal — келесі емтиханға мақсат қадамы
 const DEFAULT_LV = {os:[9,8], ms:[6,5], kt:[16,14], prof:[36,25], total:[103,83], goal:{os:1, ms:1, kt:2, prof:5}};
-const LV_NAMES = ['–Ц–∞“Ы—Б—Л','–Ю—А—В–∞—И–∞','–Ґ”©–Љ–µ–љ'];
+const LV_NAMES = ['Жақсы','Орташа','Төмен'];
 const LV_COLORS = ['var(--good)','var(--warn)','var(--crit)'];
 const LV_KIND = k => k.startsWith('p:')||k==='prof' ? 'prof' : k;
 function level(kind,v){ if(v==null) return null; const L=state.lv[LV_KIND(kind)]; return v>=L[0]?0:v>=L[1]?1:2; }
-function lvCell(kind,v){ if(v==null) return '<span class="note">вАФ</span>'; return `<span class="lv lv${level(kind,v)}">${v}</span>`; }
-const lvRange = kind => { const L=state.lv[kind], M=kind==='total'?MAX.total:MAX[kind]; return [`${L[0]}вАУ${M}`, L[1]===L[0]-1?`${L[1]}`:`${L[1]}вАУ${L[0]-1}`, `0вАУ${L[1]-1}`]; };
+function lvCell(kind,v){ if(v==null) return '<span class="note">—</span>'; return `<span class="lv lv${level(kind,v)}">${v}</span>`; }
+const lvRange = kind => { const L=state.lv[kind], M=kind==='total'?MAX.total:MAX[kind]; return [`${L[0]}–${M}`, L[1]===L[0]-1?`${L[1]}`:`${L[1]}–${L[0]-1}`, `0–${L[1]-1}`]; };
 const COLORS = ['var(--s1)','var(--s2)','var(--s3)','var(--s4)','var(--s5)','var(--s6)','var(--s7)','var(--s8)'];
 
 let state = {
   exams: [],               // {id,file,type,grade,num,label,rows:[]}
   th: {...DEFAULT_TH},
   lv: mergeLv(),
-  ui: {tab:'–С–°', view:'exam', grade:null, examId:null, cls:'all', search:'', sort:{k:'total',dir:-1}, cmpA:null, cmpB:null, subj:null, subjSort:'cls', pvQ:''}
+  ui: {tab:'БС', view:'exam', grade:null, examId:null, cls:'all', search:'', sort:{k:'total',dir:-1}, cmpA:null, cmpB:null, subj:null, subjSort:'cls', pvQ:''}
 };
 
-/* ================= –Ъ”©–Љ–µ–Ї—И—Ц ================= */
+/* ================= Көмекші ================= */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s ?? '').replace(/\s+/g,' ').trim();
-const fmt = (x,d=1) => x==null||isNaN(x) ? 'вАФ' : (Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
-const pct = x => x==null||isNaN(x) ? 'вАФ' : Math.round(x*100)+'%';
+const fmt = (x,d=1) => x==null||isNaN(x) ? '—' : (Math.round(x*10**d)/10**d).toFixed(d).replace('.',',').replace(/,0+$/,'');
+const pct = x => x==null||isNaN(x) ? '—' : Math.round(x*100)+'%';
 const avg = a => { a=a.filter(v=>v!=null&&!isNaN(v)); return a.length? a.reduce((s,v)=>s+v,0)/a.length : null; };
 const num = v => { if(v==null||v==='') return null; if(typeof v==='number') return v; const s=String(v).replace(',','.').trim(); if(!/^-?\d+(\.\d+)?$/.test(s)) return null; return parseFloat(s); };
 function toast(msg,ms=3500){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),ms); }
-function deltaHtml(d,dec=1,suffix=''){ if(d==null||isNaN(d)) return ''; const r=Math.round(d*10**dec)/10**dec; if(r===0) return `<span>¬±0${suffix}</span>`; return r>0?`<span class="up">вЦ≤ +${fmt(r,dec)}${suffix}</span>`:`<span class="down">вЦЉ ${fmt(r,dec)}${suffix}</span>`; }
+function deltaHtml(d,dec=1,suffix=''){ if(d==null||isNaN(d)) return ''; const r=Math.round(d*10**dec)/10**dec; if(r===0) return `<span>±0${suffix}</span>`; return r>0?`<span class="up">▲ +${fmt(r,dec)}${suffix}</span>`:`<span class="down">▼ ${fmt(r,dec)}${suffix}</span>`; }
 
-/* ================= XLSX –Њ“Ы—Г (–Ї—Ц—В–∞–њ—Е–∞–љ–∞—Б—Л–Ј) ================= */
+/* ================= XLSX оқу (кітапханасыз) ================= */
 async function readZip(buf){
   const dv=new DataView(buf); let e=-1;
   for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-65557);i--){ if(dv.getUint32(i,true)===0x06054b50){e=i;break;} }
-  if(e<0) throw new Error('xlsx —Д–∞–є–ї—Л –µ–Љ–µ—Б');
+  if(e<0) throw new Error('xlsx файлы емес');
   const n=dv.getUint16(e+10,true); let p=dv.getUint32(e+16,true);
   const files={}; const td=new TextDecoder();
   for(let k=0;k<n;k++){
@@ -262,34 +262,34 @@ async function parseXlsx(buf){
   return out;
 }
 
-/* ================= –Х–Љ—В–Є—Е–∞–љ–і—Л —В–∞–љ—Г ================= */
+/* ================= Емтиханды тану ================= */
 function subjectKey(s){
   const l=norm(s).toLowerCase();
-  if(l==='–Њ—Б'||/–Њ“Ы—Г\s*—Б–∞—Г–∞—В/.test(l)) return 'os';
-  if(l==='–Љ—Б'||/–Љ–∞—В–µ–Љ–∞—В–Є–Ї–∞–ї—Л“Ы\s*—Б–∞—Г–∞—В/.test(l)) return 'ms';
-  if(l==='“Ы—В'||/“Ы–∞–Ј–∞“Ы—Б—В–∞–љ\s*—В–∞—А–Є—Е|“Ы–∞–Ј\.?\s*—В–∞—А–Є—Е/.test(l)) return 'kt';
+  if(l==='ос'||/оқу\s*сауат/.test(l)) return 'os';
+  if(l==='мс'||/математикалық\s*сауат/.test(l)) return 'ms';
+  if(l==='қт'||/қазақстан\s*тарих|қаз\.?\s*тарих/.test(l)) return 'kt';
   return null;
 }
 function canonProfile(s){ s=norm(s); return s? s[0].toUpperCase()+s.slice(1) : s; }
-const LAT={A:'–Р',B:'–Т',E:'–Х',K:'–Ъ',M:'–Ь',H:'–Э',O:'–Ю',P:'–†',C:'–°',T:'–Ґ',X:'–•'};
+const LAT={A:'А',B:'В',E:'Е',K:'К',M:'М',H:'Н',O:'О',P:'Р',C:'С',T:'Т',X:'Х'};
 function parseClass(raw){
-  const s=norm(raw); const m=/(\d{1,2})\s*[-вАУ]?\s*([A-Za-z–Р-–ѓ–∞-—П”Ш”Щ“Т“У“Ъ“Ы“Ґ“£”®”©“∞“±“Ѓ“ѓ–Ж—Ц–Б—С])/u.exec(s);
+  const s=norm(raw); const m=/(\d{1,2})\s*[-–]?\s*([A-Za-zА-Яа-яӘәҒғҚқҢңӨөҰұҮүІіЁё])/u.exec(s);
   if(!m) return null; const grade=+m[1]; if(grade<5||grade>12) return null;
   let L=m[2].toUpperCase(); L=LAT[L]||L;
   return {grade, cls:grade+L};
 }
 function parseGrid(grid){
   let hr=-1;
-  for(let r=0;r<Math.min(grid.length,40);r++){ const row=grid[r]||[]; if(row.some(v=>/–∞—В—Л|—Д–Є–Њ/i.test(String(v??'')))){hr=r;break;} }
+  for(let r=0;r<Math.min(grid.length,40);r++){ const row=grid[r]||[]; if(row.some(v=>/аты|фио/i.test(String(v??'')))){hr=r;break;} }
   if(hr<0) return null;
   const H=grid[hr]; const col={fixed:{},subj:[],score:[]};
   H.forEach((v,c)=>{
     const h=norm(v).toLowerCase(); if(!h) return;
-    if(/–∞—В—Л|—Д–Є–Њ/.test(h)) col.name=c;
-    else if(/—В–Њ–±—Л|—Б—Л–љ—Л–њ|–Ї–ї–∞—Б—Б/.test(h)) col.cls=c;
-    else if(/–ґ–∞–ї–њ—Л|–≤—Б–µ–≥–Њ|–±–∞—А–ї—Л“У—Л/.test(h)) col.total=c;
-    else if(/–њ”Щ–љ|–њ—А–µ–і–Љ–µ—В/.test(h)) col.subj.push(c);
-    else if(h==='#'||/“±–њ–∞–є|–±–∞–ї–ї/.test(h)) col.score.push(c);
+    if(/аты|фио/.test(h)) col.name=c;
+    else if(/тобы|сынып|класс/.test(h)) col.cls=c;
+    else if(/жалпы|всего|барлығы/.test(h)) col.total=c;
+    else if(/пән|предмет/.test(h)) col.subj.push(c);
+    else if(h==='#'||/ұпай|балл/.test(h)) col.score.push(c);
     else { const k=subjectKey(h); if(k) col.fixed[k]=c; }
   });
   if(col.name==null||col.cls==null) return null;
@@ -318,23 +318,23 @@ function parseGrid(grid){
 }
 function detectMeta(fname,title,rows){
   const f=fname.replace(/\.xlsx$/i,'');
-  const hasP = s => /–њ[“Ы–Ї]—Б|pks/iu.test(s);
-  const type = hasP(f)?'–Я“Ъ–°' : (/–±—Б|–і–∞—Б/iu.test(f)?'–С–°' : (hasP(title)?'–Я“Ъ–°':'–С–°'));
+  const hasP = s => /п[қк]с|pks/iu.test(s);
+  const type = hasP(f)?'ПҚС' : (/бс|дас/iu.test(f)?'БС' : (hasP(title)?'ПҚС':'БС'));
   let numv=null;
-  if(/–і–∞—Б/iu.test(f)) numv=0;
+  if(/дас/iu.test(f)) numv=0;
   else {
-    const re=/(?:–±—Б|–њ[“Ы–Ї]—Б)\s*[-вАУвАФ]?\s*(\d{1,2})(?!\d)/iu;
-    const m=re.exec(f)||re.exec(title)||/[-вАУвАФ]\s*(\d)\s*–µ–Љ—В–Є—Е–∞–љ/iu.exec(title);
+    const re=/(?:бс|п[қк]с)\s*[-–—]?\s*(\d{1,2})(?!\d)/iu;
+    const m=re.exec(f)||re.exec(title)||/[-–—]\s*(\d)\s*емтихан/iu.exec(title);
     if(m) numv=+m[1];
   }
   const cnt={}; rows.forEach(r=>cnt[r.grade]=(cnt[r.grade]||0)+1);
-  const grade=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0] || (/(\d{2})\s*[-вАУ]?\s*—Б/u.exec(f)||[])[1]*1 || null;
+  const grade=+Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0] || (/(\d{2})\s*[-–]?\s*с/u.exec(f)||[])[1]*1 || null;
   return {type, num:numv??1, grade};
 }
-const examLabel = e => (e.type==='–С–°'&&e.num===0)?'–Ф–Р–°':`${e.type}-${e.num}`;
+const examLabel = e => (e.type==='БС'&&e.num===0)?'ДАС':`${e.type}-${e.num}`;
 const examId = e => `${e.type}|${e.grade}|${e.num}`;
 
-/* ================= –Ю“Ы—Г—И—Л–ї–∞—А–і—Л —Б”Щ–є–Ї–µ—Б—В–µ–љ–і—Ц—А—Г ================= */
+/* ================= Оқушыларды сәйкестендіру ================= */
 function nameTokens(n){ return norm(n).toLowerCase().replace(/[.]/g,' ').split(' ').filter(Boolean); }
 function titleCase(n){ return nameTokens(n).map(t=>t[0].toUpperCase()+t.slice(1)+(t.length===1?'.':'')).join(' '); }
 function buildRegistry(){
@@ -365,7 +365,7 @@ function buildRegistry(){
   }
   state.reg=reg;
 }
-const FOLD={'“Ы':'–Ї','“У':'–≥','“±':'—Г','“ѓ':'—Г','”©':'–Њ','”Щ':'–∞','—Ц':'–Є','“£':'–љ','“ї':'—Е','—Л':'–Є','–є':'–Є','—С':'–µ','—Н':'–µ','—Е':'–≥'};
+const FOLD={'қ':'к','ғ':'г','ұ':'у','ү':'у','ө':'о','ә':'а','і':'и','ң':'н','һ':'х','ы':'и','й':'и','ё':'е','э':'е','х':'г'};
 const fold = s => [...s].map(c=>FOLD[c]||c).join('');
 function lev(a,b){ if(a===b) return 0; const m=a.length,n=b.length; if(Math.abs(m-n)>3) return 9; let p=Array.from({length:n+1},(_,i)=>i); for(let i=1;i<=m;i++){ const c=[i]; for(let j=1;j<=n;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[n]; }
 function fuzzyFind(R,sur,first,abbr,cls,used){
@@ -388,11 +388,11 @@ function fuzzyFind(R,sur,first,abbr,cls,used){
 function abbrRatio(ex){ if(!ex.rows.length) return 1; return ex.rows.filter(r=>(nameTokens(r.name)[1]||'').length<=1).length/ex.rows.length; }
 const stName = (grade,sid) => state.reg?.[grade]?.students[sid]?.name || '?';
 
-/* ================= –Ґ–∞–ї–і–∞—Г ================= */
+/* ================= Талдау ================= */
 function fails(r){
   if(r.absent) return [];
   const T=state.th, f=[];
-  if((r.total??0)<T.total) f.push(`–Ц–∞–ї–њ—Л < ${T.total}`);
+  if((r.total??0)<T.total) f.push(`Жалпы < ${T.total}`);
   for(const k of ['os','ms','kt']) if(r[k]!=null&&r[k]<T[k]) f.push(`${SUBJ_SHORT[k]} < ${T[k]}`);
   for(const p of r.prof) if(p.v!=null&&p.v<T.prof) f.push(`${p.n} < ${T.prof}`);
   return f;
@@ -416,10 +416,10 @@ function examsOf(type,grade){ return state.exams.filter(e=>e.type===type&&e.grad
 function filterCls(rows){ return state.ui.cls==='all'?rows:rows.filter(r=>r.cls===state.ui.cls); }
 function classesOf(grade){ const s=new Set(); state.exams.filter(e=>e.grade===grade).forEach(e=>e.rows.forEach(r=>s.add(r.cls))); return [...s].sort((a,b)=>a.localeCompare(b,'kk')); }
 
-/* ================= –У—А–∞—Д–Є–Ї—В–µ—А (SVG) ================= */
+/* ================= Графиктер (SVG) ================= */
 function niceMax(v){ if(v<=0) return 1; const st=v/4, p=10**Math.floor(Math.log10(st)); for(const m of [1,1.5,2,2.5,3,4,5,6,8,10]){ const s=m*p; if(p<1&&!Number.isInteger(s)) continue; if(p>=1&&!Number.isInteger(s)) continue; if(s*4>=v) return s*4; } return 40*p; }
 function legendHtml(items){ return `<div class="legend">${items.map(i=>`<span><i class="${i.dash?'dash':''}" style="${i.dash?'':'background:'+i.color}"></i>${esc(i.name)}</span>`).join('')}</div>`; }
-function truncate(s,maxc){ s=String(s); return s.length>maxc? s.slice(0,Math.max(1,maxc-1))+'вА¶' : s; }
+function truncate(s,maxc){ s=String(s); return s.length>maxc? s.slice(0,Math.max(1,maxc-1))+'…' : s; }
 
 function barChart(el,o){
   const W=Math.max(300,el.clientWidth||600), h=o.h||280, m={l:40,r:10,t:22,b:40};
@@ -485,20 +485,20 @@ function hbars(items){
 function tableHtml(head,rows){ return `<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`; }
 const charts=[]; // {el, fn}
 function chartCard(id,title,sub,legend,tbl){
-  return `<div class="card"><h2>${esc(title)}</h2>${sub?`<p class="sub">${sub}</p>`:''}${legend||''}<div class="chart" id="${id}"></div>${tbl?`<details class="tbl"><summary>–Ъ–µ—Б—В–µ —В“ѓ—А—Ц–љ–і–µ –Ї”©—А—Г</summary>${tbl}</details>`:''}</div>`;
+  return `<div class="card"><h2>${esc(title)}</h2>${sub?`<p class="sub">${sub}</p>`:''}${legend||''}<div class="chart" id="${id}"></div>${tbl?`<details class="tbl"><summary>Кесте түрінде көру</summary>${tbl}</details>`:''}</div>`;
 }
 function drawCharts(){ for(const c of charts){ const el=document.getElementById(c.id); if(el) c.fn(el); } }
 
-/* ================= –Ц“ѓ–Ї—В–µ—Г ================= */
+/* ================= Жүктеу ================= */
 async function handleFiles(fileList){
   const files=[...fileList].filter(f=>/\.xlsx$/i.test(f.name));
-  if(!files.length){ toast('–Ґ–µ–Ї .xlsx —Д–∞–є–ї–і–∞—А—Л–љ –ґ“ѓ–Ї—В–µ“£—Ц–Ј'); return; }
+  if(!files.length){ toast('Тек .xlsx файлдарын жүктеңіз'); return; }
   let ok=0, bad=[];
   for(const f of files){
     try{
       const sheets=await parseXlsx(await f.arrayBuffer());
       let parsed=null; for(const sh of sheets){ parsed=parseGrid(sh.grid); if(parsed&&parsed.rows.length) break; }
-      if(!parsed||!parsed.rows.length) throw new Error('–Ї–µ—Б—В–µ —В–∞–±—Л–ї–Љ–∞–і—Л');
+      if(!parsed||!parsed.rows.length) throw new Error('кесте табылмады');
       const meta=detectMeta(f.name,parsed.title,parsed.rows);
       const ex={file:f.name,title:parsed.title,...meta,rows:parsed.rows.filter(r=>!meta.grade||r.grade===meta.grade)};
       ex.id=examId(ex); ex.label=examLabel(ex);
@@ -509,19 +509,19 @@ async function handleFiles(fileList){
   if(!state.ui.grade||!state.exams.some(e=>e.grade===state.ui.grade)) state.ui.grade=Math.max(...state.exams.map(e=>e.grade));
   state.ui.examId=null;
   render();
-  toast(`${ok} —Д–∞–є–ї –ґ“ѓ–Ї—В–µ–ї–і—Ц`+(bad.length?`. “Ъ–∞—В–µ: ${bad.join(', ')}`:''), bad.length?7000:3000);
+  toast(`${ok} файл жүктелді`+(bad.length?`. Қате: ${bad.join(', ')}`:''), bad.length?7000:3000);
 }
 function save(){ if(TEACHER) return; try{ localStorage.setItem(LS_DATA,JSON.stringify(state.exams)); localStorage.setItem(LS_TH,JSON.stringify(state.th)); localStorage.setItem(LS_LV,JSON.stringify(state.lv)); }catch(e){} }
 function mergeLv(x){ x=x||{}; return {...DEFAULT_LV,...x,goal:{...DEFAULT_LV.goal,...(x.goal||{})}}; }
 function load(){ try{ state.exams=JSON.parse(localStorage.getItem(LS_DATA)||'[]'); state.th={...DEFAULT_TH,...JSON.parse(localStorage.getItem(LS_TH)||'{}')}; state.lv=mergeLv(JSON.parse(localStorage.getItem(LS_LV)||'{}')); }catch(e){ state.exams=[]; } buildRegistry(); }
 
-/* ================= –°“ѓ–Ј–≥—Ц–ї–µ—А ================= */
+/* ================= Сүзгілер ================= */
 function renderFilters(){
   const f=$('#filters'), mt=$('#mainTabs');
   if(!state.exams.length){ f.innerHTML=''; mt.innerHTML=''; return; }
   const u=state.ui;
-  const TYPES=[['–С–°','–С–° вАФ —Б—Л–љ–∞“Ы “∞–С–Ґ','–Ф–Р–°, –С–°-1, –С–°-2 вА¶'],['–Я“Ъ–°','–Я“Ъ–°','”®—В—Ц–ї–≥–µ–љ —В–∞“Ы—Л—А—Л–њ—В–∞—А –±–Њ–є—Л–љ—И–∞ –µ–Љ—В–Є—Е–∞–љ']];
-  mt.innerHTML=TYPES.map(([k,l,d])=>{ const n=state.exams.filter(e=>e.type===k).length; return `<button data-v="${k}" class="mtab ${u.tab===k?'on':''}"><b>${l}</b><span>${d} ¬Ј ${n?`${n} —Д–∞–є–ї`:'—Д–∞–є–ї –ґ–Њ“Ы'}</span></button>`; }).join('');
+  const TYPES=[['БС','БС — сынақ ҰБТ','ДАС, БС-1, БС-2 …'],['ПҚС','ПҚС','Өтілген тақырыптар бойынша емтихан']];
+  mt.innerHTML=TYPES.map(([k,l,d])=>{ const n=state.exams.filter(e=>e.type===k).length; return `<button data-v="${k}" class="mtab ${u.tab===k?'on':''}"><b>${l}</b><span>${d} · ${n?`${n} файл`:'файл жоқ'}</span></button>`; }).join('');
   mt.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(u.tab===b.dataset.v) return; u.tab=b.dataset.v; u.examId=null; u.cmpA=u.cmpB=null; render(); });
   const grades=[...new Set(state.exams.map(e=>e.grade))].sort();
   if(!grades.includes(u.grade)) u.grade=grades[grades.length-1];
@@ -529,13 +529,13 @@ function renderFilters(){
   u.examId=list.length?list[list.length-1].id:null;
   const cls=classesOf(u.grade); if(u.cls!=='all'&&!cls.includes(u.cls)) u.cls='all';
   f.innerHTML=`
-    <div class="seg" id="segGrade">${grades.map(g=>`<button data-v="${g}" class="${u.grade===g?'on':''}">${g}-—Б—Л–љ—Л–њ</button>`).join('')}</div>
-    <label class="f">–°—Л–љ—Л–њ <select id="selCls"><option value="all">–С–∞—А–ї—Л“Ы —Б—Л–љ—Л–њ—В–∞—А</option>${cls.map(c=>`<option ${c===u.cls?'selected':''}>${c}</option>`).join('')}</select></label>`;
+    <div class="seg" id="segGrade">${grades.map(g=>`<button data-v="${g}" class="${u.grade===g?'on':''}">${g}-сынып</button>`).join('')}</div>
+    <label class="f">Сынып <select id="selCls"><option value="all">Барлық сыныптар</option>${cls.map(c=>`<option ${c===u.cls?'selected':''}>${c}</option>`).join('')}</select></label>`;
   f.querySelectorAll('#segGrade button').forEach(b=>b.onclick=()=>{u.grade=+b.dataset.v; u.examId=null; u.cls='all'; u.cmpA=u.cmpB=null; render();});
   $('#selCls').onchange=e=>{u.cls=e.target.value; render();};
 }
 
-/* ================= –Э–µ–≥—Ц–Ј–≥—Ц –±–µ—В ================= */
+/* ================= Негізгі бет ================= */
 function render(){
   charts.length=0; document.body.classList.remove('locked');
   renderFilters();
@@ -546,9 +546,9 @@ function render(){
   drawCharts();
 }
 function emptyHtml(){
-  return `<div class="empty"><div class="drop" id="drop"><h2>Excel —Д–∞–є–ї–і–∞—А—Л–љ –Њ—Б—Л–љ–і–∞ —В–∞—Б—В–∞“£—Л–Ј</h2>
-  <p>–љ–µ–Љ–µ—Б–µ –±–∞—Б—Л–њ, —Д–∞–є–ї–і–∞—А–і—Л —В–∞“£–і–∞“£—Л–Ј (.xlsx, –±—Ц—А–љ–µ—И–µ—Г—Ц–љ –±—Ц—А–і–µ–љ)</p>
-  <p class="note" style="margin-top:14px">–§–∞–є–ї –∞—В–∞—Г—Л–љ–і–∞ –µ–Љ—В–Є—Е–∞–љ —В“ѓ—А—Ц –Љ–µ–љ –љ”©–Љ—Ц—А—Ц –±–Њ–ї—Б—Л–љ, –Љ—Л—Б–∞–ї—Л: <b>11 —Б—Л–љ—Л–њ –С–°-1.xlsx</b>, <b>10 —Б—Л–љ—Л–њ –Я“Ъ–°-2.xlsx</b>, <b>11 —Б—Л–љ—Л–њ –Ф–Р–°.xlsx</b>.<br>–Ф–µ—А–µ–Ї—В–µ—А —В–µ–Ї –Њ—Б—Л –Ї–Њ–Љ–њ—М—О—В–µ—А–і–µ —Б–∞“Ы—В–∞–ї–∞–і—Л, –Є–љ—В–µ—А–љ–µ—В–Ї–µ –ґ—Ц–±–µ—А—Ц–ї–Љ–µ–є–і—Ц.</p></div></div>`;
+  return `<div class="empty"><div class="drop" id="drop"><h2>Excel файлдарын осында тастаңыз</h2>
+  <p>немесе басып, файлдарды таңдаңыз (.xlsx, бірнешеуін бірден)</p>
+  <p class="note" style="margin-top:14px">Файл атауында емтихан түрі мен нөмірі болсын, мысалы: <b>11 сынып БС-1.xlsx</b>, <b>10 сынып ПҚС-2.xlsx</b>, <b>11 сынып ДАС.xlsx</b>.<br>Деректер тек осы компьютерде сақталады, интернетке жіберілмейді.</p></div></div>`;
 }
 function bindDrop(el){
   if(!el) return;
@@ -560,93 +560,93 @@ function bindDrop(el){
 
 function renderExam(){
   const u=state.ui, list=examsOf(u.tab,u.grade);
-  if(!list.length) return `<div class="card"><h2>${u.grade}-—Б—Л–љ—Л–њ “ѓ—И—Ц–љ ${u.tab} –µ–Љ—В–Є—Е–∞–љ—Л –ґ“ѓ–Ї—В–µ–ї–Љ–µ–≥–µ–љ</h2><p class="sub">–Ц–Њ“У–∞—А—Л–і–∞“У—Л ¬Ђ–§–∞–є–ї –ґ“ѓ–Ї—В–µ—Г¬ї –±–∞—В—Л—А–Љ–∞—Б—Л –∞—А“Ы—Л–ї—Л “Ы–Њ—Б—Л“£—Л–Ј.</p></div>`;
+  if(!list.length) return `<div class="card"><h2>${u.grade}-сынып үшін ${u.tab} емтиханы жүктелмеген</h2><p class="sub">Жоғарыдағы «Файл жүктеу» батырмасы арқылы қосыңыз.</p></div>`;
   const ex=list.find(e=>e.id===u.examId)||list[list.length-1];
   const idx=list.indexOf(ex), prev=idx>0?list[idx-1]:null;
   const rows=filterCls(ex.rows), S=summarize(rows), P=prev?summarize(filterCls(prev.rows)):null;
   const T=state.th;
   const color=i=>COLORS[i%8];
-  const clsLbl=u.cls==='all'?`${u.grade}-—Б—Л–љ—Л–њ—В–∞—А`:u.cls;
+  const clsLbl=u.cls==='all'?`${u.grade}-сыныптар`:u.cls;
   let h='';
   // KPI
-  h+=`<h2 class="bigsec" style="margin-top:0">–°–Њ“£“У—Л –µ–Љ—В–Є—Е–∞–љ: ${esc(ex.label)} <small>${esc(clsLbl)} ¬Ј –ґ“ѓ–Ї—В–µ–ї–≥–µ–љ ${u.tab} –µ–Љ—В–Є—Е–∞–љ–і–∞—А—Л: ${list.map(e=>esc(e.label)).join(", ")}</small></h2>
-  <nav class="secnav">${[['kpi','–Ъ”©—А—Б–µ—В–Ї—Ц—И—В–µ—А'],['report','–Ь–µ–Ї—В–µ–њ –µ—Б–µ–±—Ц'],['dyn','–Ф–Є–љ–∞–Љ–Є–Ї–∞'],['cls','–°—Л–љ—Л–њ—В–∞—А'],['subj','–Я”Щ–љ–і–µ—А'],['lv','–Ф–µ“£–≥–µ–є–ї–µ—А'],['dist','–Ґ–∞—А–∞–ї—Г'],['st','–Ю“Ы—Г—И—Л–ї–∞—А'],['cmp','–°–∞–ї—Л—Б—В—Л—А—Г'],['teach','–Я”Щ–љ –Љ“±“У–∞–ї—Ц–Љ–і–µ—А—Ц–љ–µ'],['pivot','–Ц–∞–ї–њ—Л –Ї–µ—Б—В–µ']].map(([k,l])=>`<a href="#sec-${k}">${l}</a>`).join('')}</nav>
-  <div class="secttl" id="sec-kpi">–Э–µ–≥—Ц–Ј–≥—Ц –Ї”©—А—Б–µ—В–Ї—Ц—И—В–µ—А</div><div class="kpis">
-    <div class="kpi"><div class="l">–Ю—А—В–∞—И–∞ –±–∞–ї–ї</div><div class="v">${fmt(S.avg)}<small> / ${MAX.total}</small></div><div class="d">${P?deltaHtml(S.avg-P.avg)+' '+esc(prev.label)+' –µ–Љ—В–Є—Е–∞–љ—Л–Љ–µ–љ —Б–∞–ї—Л—Б—В—Л—А“У–∞–љ–і–∞':'&nbsp;'}</div></div>
-    <div class="kpi"><div class="l">–С–∞—А–ї—Л“Ы —И–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В–Ї–µ–љ–і–µ—А</div><div class="v">${pct(S.pass)}</div><div class="d">${P?deltaHtml((S.pass-P.pass)*100,0,' –њ.')+' ':''}${S.present-S.risk} –Њ“Ы—Г—И—Л / ${S.present}</div></div>
-    <div class="kpi"><div class="l">“Ъ–∞—Г—Ц–њ —В–Њ–±—Л</div><div class="v ${S.risk?'down':''}">${S.risk}</div><div class="d">—И–µ–Ї—В—Ц –±–∞–ї–і—Л“£ –Ї–µ–Љ –і–µ–≥–µ–љ–і–µ –±—Ц—А–µ—Г—Ц–љ–µ–љ ”©—В–њ–µ–≥–µ–љ</div></div>
-    <div class="kpi"><div class="l">“Ъ–∞—В—Л—Б“Ы–∞–љ–і–∞—А</div><div class="v">${S.present}<small> / ${S.n}</small></div><div class="d">${S.absent?`${S.absent} –Њ“Ы—Г—И—Л “Ы–∞—В—Л—Б–њ–∞“У–∞–љ`:'–±–∞—А–ї—Л“У—Л “Ы–∞—В—Л—Б“Ы–∞–љ'}</div></div>
-    <div class="kpi"><div class="l">–Х“£ –ґ–Њ“У–∞—А—Л –±–∞–ї–ї</div><div class="v">${S.max??'вАФ'}</div><div class="d">${T.total} –±–∞–ї–ї–і–∞–љ –ґ–Њ“У–∞—А—Л: ${pct(S.over50)}</div></div>
+  h+=`<h2 class="bigsec" style="margin-top:0">Соңғы емтихан: ${esc(ex.label)} <small>${esc(clsLbl)} · жүктелген ${u.tab} емтихандары: ${list.map(e=>esc(e.label)).join(", ")}</small></h2>
+  <nav class="secnav">${[['kpi','Көрсеткіштер'],['report','Мектеп есебі'],['dyn','Динамика'],['cls','Сыныптар'],['subj','Пәндер'],['lv','Деңгейлер'],['dist','Таралу'],['st','Оқушылар'],['cmp','Салыстыру'],['teach','Пән мұғалімдеріне'],['pivot','Жалпы кесте']].map(([k,l])=>`<a href="#sec-${k}">${l}</a>`).join('')}</nav>
+  <div class="secttl" id="sec-kpi">Негізгі көрсеткіштер</div><div class="kpis">
+    <div class="kpi"><div class="l">Орташа балл</div><div class="v">${fmt(S.avg)}<small> / ${MAX.total}</small></div><div class="d">${P?deltaHtml(S.avg-P.avg)+' '+esc(prev.label)+' емтиханымен салыстырғанда':'&nbsp;'}</div></div>
+    <div class="kpi"><div class="l">Барлық шекті балдан өткендер</div><div class="v">${pct(S.pass)}</div><div class="d">${P?deltaHtml((S.pass-P.pass)*100,0,' п.')+' ':''}${S.present-S.risk} оқушы / ${S.present}</div></div>
+    <div class="kpi"><div class="l">Қауіп тобы</div><div class="v ${S.risk?'down':''}">${S.risk}</div><div class="d">шекті балдың кем дегенде біреуінен өтпеген</div></div>
+    <div class="kpi"><div class="l">Қатысқандар</div><div class="v">${S.present}<small> / ${S.n}</small></div><div class="d">${S.absent?`${S.absent} оқушы қатыспаған`:'барлығы қатысқан'}</div></div>
+    <div class="kpi"><div class="l">Ең жоғары балл</div><div class="v">${S.max??'—'}</div><div class="d">${T.total} баллдан жоғары: ${pct(S.over50)}</div></div>
   </div>`;
-  // –Ь–µ–Ї—В–µ–њ –±–Њ–є—Л–љ—И–∞ –ґ–∞–ї–њ—Л –µ—Б–µ–њ
+  // Мектеп бойынша жалпы есеп
   h+=reportHtml(list,clsLbl);
-  // –Ф–Є–љ–∞–Љ–Є–Ї–∞
+  // Динамика
   const dyn=list.map(e=>summarize(filterCls(e.rows)));
   const cats=list.map(e=>e.label);
-  h+=`<div class="secttl" id="sec-dyn">–Ф–Є–љ–∞–Љ–Є–Ї–∞</div><div class="grid g2">`;
-  h+=chartCard('chAvg','–Ю—А—В–∞—И–∞ –±–∞–ї–ї –і–Є–љ–∞–Љ–Є–Ї–∞—Б—Л',`${esc(clsLbl)}, –±–∞—А–ї—Л“Ы ${esc(u.tab)} –µ–Љ—В–Є—Е–∞–љ–і–∞—А—Л –±–Њ–є—Л–љ—И–∞`,legendHtml([{name:'–Ю—А—В–∞—И–∞ –±–∞–ї–ї',color:'var(--s1)'},{name:`–®–µ–Ї—В—Ц –±–∞–ї–ї (${T.total})`,dash:true}]),
-      tableHtml(['–Х–Љ—В–Є—Е–∞–љ','“Ъ–∞—В—Л—Б“Ы–∞–љ—Л','–Ю—А—В–∞—И–∞','”®—В–Ї–µ–љ–і–µ—А %','“Ъ–∞—Г—Ц–њ —В–Њ–±—Л'],list.map((e,i)=>[e.label,dyn[i].present,fmt(dyn[i].avg),pct(dyn[i].pass),dyn[i].risk])));
-  h+=chartCard('chPass','–®–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В–Ї–µ–љ–і–µ—А “ѓ–ї–µ—Б—Ц',`–Ц–∞–ї–њ—Л вЙ• ${T.total}, –Ю–°/–Ь–°/“Ъ–Ґ вЙ• ${T.os}/${T.ms}/${T.kt}, –±–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ–і–µ—А вЙ• ${T.prof}`,'',null);
+  h+=`<div class="secttl" id="sec-dyn">Динамика</div><div class="grid g2">`;
+  h+=chartCard('chAvg','Орташа балл динамикасы',`${esc(clsLbl)}, барлық ${esc(u.tab)} емтихандары бойынша`,legendHtml([{name:'Орташа балл',color:'var(--s1)'},{name:`Шекті балл (${T.total})`,dash:true}]),
+      tableHtml(['Емтихан','Қатысқаны','Орташа','Өткендер %','Қауіп тобы'],list.map((e,i)=>[e.label,dyn[i].present,fmt(dyn[i].avg),pct(dyn[i].pass),dyn[i].risk])));
+  h+=chartCard('chPass','Шекті балдан өткендер үлесі',`Жалпы ≥ ${T.total}, ОС/МС/ҚТ ≥ ${T.os}/${T.ms}/${T.kt}, бейіндік пәндер ≥ ${T.prof}`,'',null);
   h+=`</div>`;
-  charts.push({id:'chAvg',fn:el=>lineChart(el,{cats,series:[{name:'–Ю—А—В–∞—И–∞ –±–∞–ї–ї',color:'var(--s1)',values:dyn.map(d=>d.avg)}],yMax:MAX.total,ref:{v:T.total,label:`—И–µ–Ї—В—Ц –±–∞–ї–ї ${T.total}`},aria:'–Ю—А—В–∞—И–∞ –±–∞–ї–ї –і–Є–љ–∞–Љ–Є–Ї–∞—Б—Л'})});
-  charts.push({id:'chPass',fn:el=>lineChart(el,{cats,series:[{name:'”®—В–Ї–µ–љ–і–µ—А',color:'var(--s3)',values:dyn.map(d=>d.pass==null?null:d.pass*100)}],yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'вАФ':Math.round(v)+'%',aria:'”®—В–Ї–µ–љ–і–µ—А “ѓ–ї–µ—Б—Ц'})});
+  charts.push({id:'chAvg',fn:el=>lineChart(el,{cats,series:[{name:'Орташа балл',color:'var(--s1)',values:dyn.map(d=>d.avg)}],yMax:MAX.total,ref:{v:T.total,label:`шекті балл ${T.total}`},aria:'Орташа балл динамикасы'})});
+  charts.push({id:'chPass',fn:el=>lineChart(el,{cats,series:[{name:'Өткендер',color:'var(--s3)',values:dyn.map(d=>d.pass==null?null:d.pass*100)}],yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'—':Math.round(v)+'%',aria:'Өткендер үлесі'})});
 
-  // –°—Л–љ—Л–њ—В–∞—А
+  // Сыныптар
   const allCls=classesOf(u.grade).filter(c=>list.some(e=>e.rows.some(r=>r.cls===c)));
   const clsSeries=list.map((e,i)=>({name:e.label,color:color(i),values:allCls.map(c=>summarize(e.rows.filter(r=>r.cls===c)).avg)}));
   const clsPass=allCls.map(c=>summarize(ex.rows.filter(r=>r.cls===c)));
-  h+=`<div class="secttl" id="sec-cls">–°—Л–љ—Л–њ—В–∞—А –±–Њ–є—Л–љ—И–∞</div><div class="grid g2">`;
-  h+=chartCard('chCls','–°—Л–љ—Л–њ—В–∞—А–і—Л“£ –Њ—А—В–∞—И–∞ –±–∞–ї—Л','”Ш—А –µ–Љ—В–Є—Е–∞–љ –±”©–ї–µ–Ї —В“ѓ—Б–њ–µ–љ',legendHtml(clsSeries.map(s=>({name:s.name,color:s.color}))),
-     tableHtml(['–°—Л–љ—Л–њ',...list.map(e=>e.label)],allCls.map((c,ci)=>[c,...clsSeries.map(s=>fmt(s.values[ci]))])));
-  h+=`<div class="card"><h2>–°—Л–љ—Л–њ—В–∞—А —А–µ–є—В–Є–љ–≥—Ц вАФ ${esc(ex.label)}</h2><p class="sub">–Ю—А—В–∞—И–∞ –±–∞–ї–ї –ґ”Щ–љ–µ —И–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В–Ї–µ–љ–і–µ—А “ѓ–ї–µ—Б—Ц</p>${
-     hbars(allCls.map((c,i)=>({c,s:clsPass[i]})).filter(x=>x.s.present).sort((a,b)=>b.s.avg-a.s.avg).map(x=>({label:x.c,value:x.s.avg,max:MAX.total,text:fmt(x.s.avg),color:'var(--s1)',tip:`${x.c}\n–Ю—А—В–∞—И–∞: ${fmt(x.s.avg)}\n”®—В–Ї–µ–љ–і–µ—А: ${pct(x.s.pass)} (${x.s.present-x.s.risk}/${x.s.present})\n“Ъ–∞—Г—Ц–њ —В–Њ–±—Л: ${x.s.risk}`})))
-  }<details class="tbl"><summary>–Ъ–µ—Б—В–µ —В“ѓ—А—Ц–љ–і–µ –Ї”©—А—Г</summary>${tableHtml(['–°—Л–љ—Л–њ','“Ъ–∞—В—Л—Б“Ы–∞–љ—Л','–Ю—А—В–∞—И–∞','–Х“£ –ґ–Њ“У–∞—А—Л','”®—В–Ї–µ–љ–і–µ—А %','“Ъ–∞—Г—Ц–њ —В–Њ–±—Л'],allCls.map((c,i)=>[c,clsPass[i].present,fmt(clsPass[i].avg),clsPass[i].max??'вАФ',pct(clsPass[i].pass),clsPass[i].risk]))}</details></div>`;
+  h+=`<div class="secttl" id="sec-cls">Сыныптар бойынша</div><div class="grid g2">`;
+  h+=chartCard('chCls','Сыныптардың орташа балы','Әр емтихан бөлек түспен',legendHtml(clsSeries.map(s=>({name:s.name,color:s.color}))),
+     tableHtml(['Сынып',...list.map(e=>e.label)],allCls.map((c,ci)=>[c,...clsSeries.map(s=>fmt(s.values[ci]))])));
+  h+=`<div class="card"><h2>Сыныптар рейтингі — ${esc(ex.label)}</h2><p class="sub">Орташа балл және шекті балдан өткендер үлесі</p>${
+     hbars(allCls.map((c,i)=>({c,s:clsPass[i]})).filter(x=>x.s.present).sort((a,b)=>b.s.avg-a.s.avg).map(x=>({label:x.c,value:x.s.avg,max:MAX.total,text:fmt(x.s.avg),color:'var(--s1)',tip:`${x.c}\nОрташа: ${fmt(x.s.avg)}\nӨткендер: ${pct(x.s.pass)} (${x.s.present-x.s.risk}/${x.s.present})\nҚауіп тобы: ${x.s.risk}`})))
+  }<details class="tbl"><summary>Кесте түрінде көру</summary>${tableHtml(['Сынып','Қатысқаны','Орташа','Ең жоғары','Өткендер %','Қауіп тобы'],allCls.map((c,i)=>[c,clsPass[i].present,fmt(clsPass[i].avg),clsPass[i].max??'—',pct(clsPass[i].pass),clsPass[i].risk]))}</details></div>`;
   h+=`</div>`;
-  charts.push({id:'chCls',fn:el=>barChart(el,{cats:allCls,series:clsSeries,yMax:MAX.total,ref:{v:T.total,label:`—И–µ–Ї—В—Ц –±–∞–ї–ї ${T.total}`},aria:'–°—Л–љ—Л–њ—В–∞—А–і—Л“£ –Њ—А—В–∞—И–∞ –±–∞–ї—Л'})});
+  charts.push({id:'chCls',fn:el=>barChart(el,{cats:allCls,series:clsSeries,yMax:MAX.total,ref:{v:T.total,label:`шекті балл ${T.total}`},aria:'Сыныптардың орташа балы'})});
 
-  // –Я”Щ–љ–і–µ—А
+  // Пәндер
   const subjNow=subjectAvgs(rows);
   const subjKeys=subjNow.map(s=>s.key);
   const subjSeries=list.map((e,i)=>{ const sa=subjectAvgs(filterCls(e.rows)); return {name:e.label,color:color(i),values:subjKeys.map(k=>{const x=sa.find(s=>s.key===k); return x&&x.avg!=null? x.avg/x.max*100 : null;})}; });
-  h+=`<div class="secttl" id="sec-subj">–Я”Щ–љ–і–µ—А –±–Њ–є—Л–љ—И–∞</div><div class="grid g2">`;
-  h+=chartCard('chSubj','–Я”Щ–љ–і–µ—А–і—Ц“£ –Њ—А—Л–љ–і–∞–ї—Г –њ–∞–є—Л–Ј—Л','–Ю—А—В–∞—И–∞ –±–∞–ї–ї √Ј –Љ–∞–Ї—Б–Є–Љ—Г–Љ –±–∞–ї–ї (–Ю–°, –Ь–° вАФ 10; “Ъ–Ґ вАФ 20; –±–µ–є—Ц–љ–і—Ц–Ї вАФ 50)',legendHtml(subjSeries.map(s=>({name:s.name,color:s.color}))),
-     tableHtml(['–Я”Щ–љ',...list.map(e=>e.label)],subjNow.map((s,si)=>[esc(s.full),...subjSeries.map(se=>se.values[si]==null?'вАФ':Math.round(se.values[si])+'%')])));
-  h+=`<div class="card"><h2>–Я”Щ–љ–і–µ—А вАФ ${esc(ex.label)}</h2><p class="sub">–Ю—А—В–∞—И–∞ –±–∞–ї–ї / –Љ–∞–Ї—Б–Є–Љ—Г–Љ ¬Ј —В–∞–њ—Б—Л—А“У–∞–љ–і–∞—А —Б–∞–љ—Л</p>${
-     hbars(subjNow.filter(s=>s.avg!=null).map(s=>({label:s.label,full:s.full,value:s.avg,max:s.max,text:`${fmt(s.avg)} / ${s.max}`,color:s.avg/s.max<0.4?'var(--crit)':'var(--s1)',tip:`${s.full}\n–Ю—А—В–∞—И–∞: ${fmt(s.avg)} / ${s.max} (${pct(s.avg/s.max)})\n–Ґ–∞–њ—Б—Л—А“У–∞–љ—Л: ${s.n}`})))
-  }<p class="note" style="margin-top:10px"><span class="chip bad">“Ы—Л–Ј—Л–ї</span> вАФ –Њ—А—Л–љ–і–∞–ї—Г 40%-–і–∞–љ —В”©–Љ–µ–љ –њ”Щ–љ–і–µ—А</p></div>`;
+  h+=`<div class="secttl" id="sec-subj">Пәндер бойынша</div><div class="grid g2">`;
+  h+=chartCard('chSubj','Пәндердің орындалу пайызы','Орташа балл ÷ максимум балл (ОС, МС — 10; ҚТ — 20; бейіндік — 50)',legendHtml(subjSeries.map(s=>({name:s.name,color:s.color}))),
+     tableHtml(['Пән',...list.map(e=>e.label)],subjNow.map((s,si)=>[esc(s.full),...subjSeries.map(se=>se.values[si]==null?'—':Math.round(se.values[si])+'%')])));
+  h+=`<div class="card"><h2>Пәндер — ${esc(ex.label)}</h2><p class="sub">Орташа балл / максимум · тапсырғандар саны</p>${
+     hbars(subjNow.filter(s=>s.avg!=null).map(s=>({label:s.label,full:s.full,value:s.avg,max:s.max,text:`${fmt(s.avg)} / ${s.max}`,color:s.avg/s.max<0.4?'var(--crit)':'var(--s1)',tip:`${s.full}\nОрташа: ${fmt(s.avg)} / ${s.max} (${pct(s.avg/s.max)})\nТапсырғаны: ${s.n}`})))
+  }<p class="note" style="margin-top:10px"><span class="chip bad">қызыл</span> — орындалу 40%-дан төмен пәндер</p></div>`;
   h+=`</div>`;
-  charts.push({id:'chSubj',fn:el=>barChart(el,{cats:subjNow.map(s=>shortLbl(s.label)),tip:(ci,si,v)=>`${subjNow[ci].full}\n${subjSeries[si].name}: ${Math.round(v)}%`,series:subjSeries,yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'вАФ':Math.round(v)+'%',aria:'–Я”Щ–љ–і–µ—А'})});
+  charts.push({id:'chSubj',fn:el=>barChart(el,{cats:subjNow.map(s=>shortLbl(s.label)),tip:(ci,si,v)=>`${subjNow[ci].full}\n${subjSeries[si].name}: ${Math.round(v)}%`,series:subjSeries,yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'—':Math.round(v)+'%',aria:'Пәндер'})});
 
-  // –Ф–µ“£–≥–µ–є–ї–µ—А
+  // Деңгейлер
   h+=levelsHtml(ex,rows,allCls);
-  // –Ґ–∞—А–∞–ї—Г + —И–µ–Ї—В—Ц –±–∞–ї–ї —Б–µ–±–µ–њ—В–µ—А—Ц
+  // Таралу + шекті балл себептері
   const pres=rows.filter(r=>!r.absent);
   const bins=[]; for(let b=0;b<MAX.total;b+=10) bins.push({lo:b,hi:b+9,n:0});
   pres.forEach(r=>{ const i=Math.min(bins.length-1,Math.floor((r.total||0)/10)); bins[i].n++; });
   const reasons={}; pres.forEach(r=>fails(r).forEach(f=>reasons[f]=(reasons[f]||0)+1));
   const rs=Object.entries(reasons).sort((a,b)=>b[1]-a[1]);
-  h+=`<div class="secttl" id="sec-dist">–С–∞–ї–і–∞—А–і—Л“£ —В–∞—А–∞–ї—Г—Л –ґ”Щ–љ–µ —И–µ–Ї—В—Ц –±–∞–ї–ї</div><div class="grid g2">`;
-  h+=chartCard('chHist',`–С–∞–ї–і–∞—А–і—Л“£ —В–∞—А–∞–ї—Г—Л вАФ ${ex.label}`,'”Ш—А –±–∞“У–∞–љ–і–∞ вАФ —Б–Њ–ї –∞—А–∞–ї—Л“Ы—В–∞ –±–∞–ї–ї –ґ–Є–љ–∞“У–∞–љ –Њ“Ы—Г—И—Л–ї–∞—А —Б–∞–љ—Л',legendHtml([{name:`${T.total}-–і–µ–љ —В”©–Љ–µ–љ`,color:'var(--crit)'},{name:`${T.total} –ґ”Щ–љ–µ –ґ–Њ“У–∞—А—Л`,color:'var(--s1)'}]),
-     tableHtml(['–Р—А–∞–ї—Л“Ы','–Ю“Ы—Г—И—Л–ї–∞—А'],bins.map(b=>[`${b.lo}вАУ${b.hi}`,b.n])));
-  h+=`<div class="card"><h2>–®–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В–њ–µ—Г —Б–µ–±–µ–њ—В–µ—А—Ц</h2><p class="sub">–С—Ц—А –Њ“Ы—Г—И—Л–і–∞ –±—Ц—А–љ–µ—И–µ —Б–µ–±–µ–њ –±–Њ–ї—Г—Л –Љ“ѓ–Љ–Ї—Ц–љ ¬Ј –±–∞—А–ї—Л“У—Л ${S.risk} –Њ“Ы—Г—И—Л</p>${
-     rs.length? hbars(rs.map(([k,v])=>({label:k,value:v,max:Math.max(...rs.map(x=>x[1])),text:`${v} –Њ“Ы—Г—И—Л`,color:'var(--crit)',tip:`${k}: ${v} –Њ“Ы—Г—И—Л (${pct(v/S.present)})`}))) : '<p class="note">–С–∞—А–ї—Л“Ы –Њ“Ы—Г—И—Л —И–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В—В—Ц вЬУ</p>'
+  h+=`<div class="secttl" id="sec-dist">Балдардың таралуы және шекті балл</div><div class="grid g2">`;
+  h+=chartCard('chHist',`Балдардың таралуы — ${ex.label}`,'Әр бағанда — сол аралықта балл жинаған оқушылар саны',legendHtml([{name:`${T.total}-ден төмен`,color:'var(--crit)'},{name:`${T.total} және жоғары`,color:'var(--s1)'}]),
+     tableHtml(['Аралық','Оқушылар'],bins.map(b=>[`${b.lo}–${b.hi}`,b.n])));
+  h+=`<div class="card"><h2>Шекті балдан өтпеу себептері</h2><p class="sub">Бір оқушыда бірнеше себеп болуы мүмкін · барлығы ${S.risk} оқушы</p>${
+     rs.length? hbars(rs.map(([k,v])=>({label:k,value:v,max:Math.max(...rs.map(x=>x[1])),text:`${v} оқушы`,color:'var(--crit)',tip:`${k}: ${v} оқушы (${pct(v/S.present)})`}))) : '<p class="note">Барлық оқушы шекті балдан өтті ✓</p>'
   }</div></div>`;
-  charts.push({id:'chHist',fn:el=>barChart(el,{cats:bins.map(b=>`${b.lo}вАУ${b.hi}`),series:[{name:'–Ю“Ы—Г—И—Л–ї–∞—А',color:'var(--s1)',values:bins.map(b=>b.n)}],labels:true,skipLabels:true,vFmt:v=>String(v),barColor:(ci)=>bins[ci].lo<T.total?'var(--crit)':null,tip:(ci,si,v)=>`${bins[ci].lo}вАУ${bins[ci].hi} –±–∞–ї–ї\n${v} –Њ“Ы—Г—И—Л`,aria:'–С–∞–ї–і–∞—А–і—Л“£ —В–∞—А–∞–ї—Г—Л'})});
+  charts.push({id:'chHist',fn:el=>barChart(el,{cats:bins.map(b=>`${b.lo}–${b.hi}`),series:[{name:'Оқушылар',color:'var(--s1)',values:bins.map(b=>b.n)}],labels:true,skipLabels:true,vFmt:v=>String(v),barColor:(ci)=>bins[ci].lo<T.total?'var(--crit)':null,tip:(ci,si,v)=>`${bins[ci].lo}–${bins[ci].hi} балл\n${v} оқушы`,aria:'Балдардың таралуы'})});
 
-  // “Ъ–∞—Г—Ц–њ —В–Њ–±—Л –ґ”Щ–љ–µ “ѓ–Ј–і—Ц–Ї—В–µ—А
+  // Қауіп тобы және үздіктер
   const prevMap=prev?new Map(prev.rows.filter(r=>!r.absent).map(r=>[r.sid,r])):new Map();
   const risk=pres.filter(r=>fails(r).length).sort((a,b)=>a.total-b.total);
   const top=[...pres].sort((a,b)=>b.total-a.total).slice(0,10);
-  h+=`<div class="secttl" id="sec-st">–Ю“Ы—Г—И—Л–ї–∞—А</div><div class="grid g2">`;
-  h+=`<div class="card"><h2>“Ъ–∞—Г—Ц–њ —В–Њ–±—Л вАФ ${risk.length} –Њ“Ы—Г—И—Л</h2><p class="sub">–®–µ–Ї—В—Ц –±–∞–ї–і—Л“£ –Ї–µ–Љ –і–µ–≥–µ–љ–і–µ –±—Ц—А–µ—Г—Ц–љ–µ–љ ”©—В–њ–µ–≥–µ–љ–і–µ—А, –±–∞–ї—Л –±–Њ–є—Л–љ—И–∞ ”©—Б—Г —А–µ—В—Ц–Љ–µ–љ</p><div class="scroll" style="max-height:420px">${
-    risk.length? tableHtml(['–Р—В—Л-–ґ”©–љ—Ц','–°—Л–љ—Л–њ','–Ц–∞–ї–њ—Л','–°–µ–±–µ–±—Ц'],risk.map(r=>[`<a href="#" data-sid="${esc(r.sid)}">${esc(stName(ex.grade,r.sid))}</a>`,r.cls,`<b>${r.total}</b>`,fails(r).map(f=>`<span class="chip bad">${esc(f)}</span>`).join('')])) : '<p class="note" style="padding:10px">“Ъ–∞—Г—Ц–њ —В–Њ–±—Л–љ–і–∞ –Њ“Ы—Г—И—Л –ґ–Њ“Ы вЬУ</p>'
+  h+=`<div class="secttl" id="sec-st">Оқушылар</div><div class="grid g2">`;
+  h+=`<div class="card"><h2>Қауіп тобы — ${risk.length} оқушы</h2><p class="sub">Шекті балдың кем дегенде біреуінен өтпегендер, балы бойынша өсу ретімен</p><div class="scroll" style="max-height:420px">${
+    risk.length? tableHtml(['Аты-жөні','Сынып','Жалпы','Себебі'],risk.map(r=>[`<a href="#" data-sid="${esc(r.sid)}">${esc(stName(ex.grade,r.sid))}</a>`,r.cls,`<b>${r.total}</b>`,fails(r).map(f=>`<span class="chip bad">${esc(f)}</span>`).join('')])) : '<p class="note" style="padding:10px">Қауіп тобында оқушы жоқ ✓</p>'
   }</div></div>`;
-  h+=`<div class="card"><h2>“Ѓ–Ј–і—Ц–Ї 10 –Њ“Ы—Г—И—Л</h2><p class="sub">${esc(ex.label)} ¬Ј ${esc(clsLbl)}</p>${tableHtml(['#','–Р—В—Л-–ґ”©–љ—Ц','–°—Л–љ—Л–њ','–Ц–∞–ї–њ—Л',prev?'”®–Ј–≥–µ—А—Ц—Б':''],top.map((r,i)=>{ const p=prevMap.get(r.sid); return [i+1,`<a href="#" data-sid="${esc(r.sid)}">${esc(stName(ex.grade,r.sid))}</a>`,r.cls,`<b>${r.total}</b>`,p?deltaHtml(r.total-p.total,0):'']; }))}</div>`;
+  h+=`<div class="card"><h2>Үздік 10 оқушы</h2><p class="sub">${esc(ex.label)} · ${esc(clsLbl)}</p>${tableHtml(['#','Аты-жөні','Сынып','Жалпы',prev?'Өзгеріс':''],top.map((r,i)=>{ const p=prevMap.get(r.sid); return [i+1,`<a href="#" data-sid="${esc(r.sid)}">${esc(stName(ex.grade,r.sid))}</a>`,r.cls,`<b>${r.total}</b>`,p?deltaHtml(r.total-p.total,0):'']; }))}</div>`;
   h+=`</div>`;
 
-  // –Ґ–Њ–ї—Л“Ы –Ї–µ—Б—В–µ
-  h+=`<div class="card" style="margin-top:16px"><h2>–С–∞—А–ї—Л“Ы –Њ“Ы—Г—И—Л–ї–∞—А вАФ ${esc(ex.label)}</h2><p class="sub">–Ю“Ы—Г—И—Л–љ—Л –±–∞—Б—Л–њ, –Њ–љ—Л“£ —В–∞–±–µ–ї—Ц–љ –Ї”©—А—Ц“£—Ц–Ј. –С–∞–ї–і–∞—А–і—Л“£ —В“ѓ—Б—Ц вАФ –і–µ“£–≥–µ–є: <span class="lv lv0">–ґ–∞“Ы—Б—Л</span> <span class="lv lv1">–Њ—А—В–∞—И–∞</span> <span class="lv lv2">—В”©–Љ–µ–љ</span></p>
-    <div class="row-actions"><input type="search" id="search" placeholder="–Р—В—Л-–ґ”©–љ—Ц –±–Њ–є—Л–љ—И–∞ —Ц–Ј–і–µ—ГвА¶" value="${esc(u.search)}" style="min-width:260px"><span class="note" id="cnt"></span></div>
+  // Толық кесте
+  h+=`<div class="card" style="margin-top:16px"><h2>Барлық оқушылар — ${esc(ex.label)}</h2><p class="sub">Оқушыны басып, оның табелін көріңіз. Балдардың түсі — деңгей: <span class="lv lv0">жақсы</span> <span class="lv lv1">орташа</span> <span class="lv lv2">төмен</span></p>
+    <div class="row-actions"><input type="search" id="search" placeholder="Аты-жөні бойынша іздеу…" value="${esc(u.search)}" style="min-width:260px"><span class="note" id="cnt"></span></div>
     <div class="scroll" id="stTable"></div></div>`;
   state._tableCtx={ex,prev,prevMap,rows};
   return h;
@@ -660,62 +660,62 @@ function renderStudentTable(){
   const key={name:x=>x.name,cls:x=>x.r.cls,os:x=>x.r.os??-1,ms:x=>x.r.ms??-1,kt:x=>x.r.kt??-1,p1:x=>x.r.prof[0]?.v??-1,p2:x=>x.r.prof[1]?.v??-1,total:x=>x.r.total??-1,delta:x=>x.p&&!x.r.absent?x.r.total-x.p.total:-999};
   const k=key[u.sort.k]||key.total, d=u.sort.dir;
   list.sort((a,b)=>{ const A=k(a),B=k(b); return (typeof A==='string'?A.localeCompare(B,'kk'):A-B)*d; });
-  const cell=(v,th)=>v==null?'<span class="note">вАФ</span>':(v<th?`<span class="low">${v}</span>`:v);
-  const H=[['name','–Р—В—Л-–ґ”©–љ—Ц'],['cls','–°—Л–љ—Л–њ'],['os','–Ю–°'],['ms','–Ь–°'],['kt','“Ъ–Ґ'],['p1','–С–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ 1'],['p2','–С–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ 2'],['total','–Ц–∞–ї–њ—Л']].concat(prev?[['delta','”®–Ј–≥–µ—А—Ц—Б']]:[]).concat([[null,'–Ь”Щ—А—В–µ–±–µ']]);
-  const arrow=kk=>u.sort.k===kk?(u.sort.dir>0?' вЖС':' вЖУ'):'';
+  const cell=(v,th)=>v==null?'<span class="note">—</span>':(v<th?`<span class="low">${v}</span>`:v);
+  const H=[['name','Аты-жөні'],['cls','Сынып'],['os','ОС'],['ms','МС'],['kt','ҚТ'],['p1','Бейіндік пән 1'],['p2','Бейіндік пән 2'],['total','Жалпы']].concat(prev?[['delta','Өзгеріс']]:[]).concat([[null,'Мәртебе']]);
+  const arrow=kk=>u.sort.k===kk?(u.sort.dir>0?' ↑':' ↓'):'';
   $('#stTable').innerHTML=`<table><thead><tr><th>#</th>${H.map(([kk,l])=>`<th class="${kk?'sort':''} ${['os','ms','kt','total','delta'].includes(kk)?'n':''}" ${kk?`data-k="${kk}"`:''}>${l}${arrow(kk)}</th>`).join('')}</tr></thead><tbody>${
     list.map((x,i)=>{ const r=x.r, f=fails(r);
       return `<tr class="click" data-sid="${esc(r.sid)}"><td class="note">${i+1}</td><td>${esc(x.name)}</td><td>${r.cls}</td>${
-        r.absent?`<td colspan="${prev?7:6}" class="note">“Ы–∞—В—Л—Б–њ–∞“У–∞–љ</td><td><span class="chip">–ґ–Њ“Ы</span></td>`:
-        `<td class="n">${lvCell('os',r.os)}</td><td class="n">${lvCell('ms',r.ms)}</td><td class="n">${lvCell('kt',r.kt)}</td>${[0,1].map(j=>`<td>${r.prof[j]?`${esc(r.prof[j].n)}: ${lvCell('prof',r.prof[j].v)}`:'вАФ'}</td>`).join('')}<td class="n">${lvCell('total',r.total)}</td>${prev?`<td class="n">${x.p?deltaHtml(r.total-x.p.total,0):'<span class="note">вАФ</span>'}</td>`:''}<td>${f.length?`<span class="chip bad" title="${esc(f.join(', '))}">вЪ† “Ы–∞—Г—Ц–њ</span>`:'<span class="chip ok">вЬУ ”©—В—В—Ц</span>'}</td>`}</tr>`; }).join('')
+        r.absent?`<td colspan="${prev?7:6}" class="note">қатыспаған</td><td><span class="chip">жоқ</span></td>`:
+        `<td class="n">${lvCell('os',r.os)}</td><td class="n">${lvCell('ms',r.ms)}</td><td class="n">${lvCell('kt',r.kt)}</td>${[0,1].map(j=>`<td>${r.prof[j]?`${esc(r.prof[j].n)}: ${lvCell('prof',r.prof[j].v)}`:'—'}</td>`).join('')}<td class="n">${lvCell('total',r.total)}</td>${prev?`<td class="n">${x.p?deltaHtml(r.total-x.p.total,0):'<span class="note">—</span>'}</td>`:''}<td>${f.length?`<span class="chip bad" title="${esc(f.join(', '))}">⚠ қауіп</span>`:'<span class="chip ok">✓ өтті</span>'}</td>`}</tr>`; }).join('')
   }</tbody></table>`;
-  $('#cnt').textContent=`${list.length} –Њ“Ы—Г—И—Л`;
+  $('#cnt').textContent=`${list.length} оқушы`;
   $('#stTable').querySelectorAll('th.sort').forEach(th=>th.onclick=()=>{ const kk=th.dataset.k; if(u.sort.k===kk) u.sort.dir*=-1; else u.sort={k:kk,dir:kk==='name'||kk==='cls'?1:-1}; renderStudentTable(); });
   $('#stTable').querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>openStudent(ex.grade,tr.dataset.sid));
 }
 
-/* ================= –Ь–µ–Ї—В–µ–њ –±–Њ–є—Л–љ—И–∞ –ґ–∞–ї–њ—Л –µ—Б–µ–њ ================= */
+/* ================= Мектеп бойынша жалпы есеп ================= */
 function reportHtml(list,clsLbl){
   const S=list.map(e=>summarize(filterCls(e.rows)));
   const pres=list.map(e=>filterCls(e.rows).filter(r=>!r.absent));
   const bands=[[130,140],[120,129],[110,119],[100,109],[90,99],[80,89],[70,79],[60,69],[50,59],[0,49]];
   const cnt=(i,lo,hi)=>pres[i].filter(r=>r.total>=lo&&r.total<=hi).length;
-  const share=(n,i)=>S[i].present?`<span class="note"> ¬Ј ${Math.round(n/S[i].present*100)}%</span>`:'';
+  const share=(n,i)=>S[i].present?`<span class="note"> · ${Math.round(n/S[i].present*100)}%</span>`:'';
   const row=(label,f,cls='')=>`<tr class="${cls}"><td>${label}</td>${list.map((e,i)=>`<td>${f(i)}</td>`).join('')}</tr>`;
-  let t=`<table class="rep"><thead><tr><th>–Ъ”©—А—Б–µ—В–Ї—Ц—И</th>${list.map(e=>`<th>${esc(e.label)}</th>`).join('')}</tr></thead><tbody>`;
-  t+=row('–С–∞—А–ї—Л“Ы –Њ“Ы—Г—И—Л',i=>S[i].n);
-  t+=row('–Ґ–∞–њ—Б—Л—А–і—Л',i=>S[i].present);
-  t+=row('–Ґ–∞–њ—Б—Л—А–Љ–∞–і—Л',i=>S[i].absent||'0');
-  t+=row('–®–µ–Ї—В—Ц –±–∞–ї–і–∞–љ ”©—В–њ–µ–і—Ц',i=>`<span class="${S[i].risk?'down':''}">${S[i].risk}</span>${share(S[i].risk,i)}`,'hl');
-  t+=row('–Ю—А—В–∞—И–∞ “±–њ–∞–є',i=>`<b>${fmt(S[i].avg)}</b>`,'hl');
-  t+=`<tr><td colspan="${list.length+1}" class="note" style="padding-top:12px">–С–∞–ї–ї –∞—А–∞–ї—Л“Ы—В–∞—А—Л –±–Њ–є—Л–љ—И–∞ –Њ“Ы—Г—И—Л–ї–∞—А —Б–∞–љ—Л</td></tr>`;
-  for(const [lo,hi] of bands) t+=row(lo===0?`${hi+1}-–і–µ–љ —В”©–Љ–µ–љ`:`${lo}вАУ${hi}`,i=>{ const n=cnt(i,lo,hi); return `${n?`<b>${n}</b>`:'<span class="note">0</span>'}${n?share(n,i):''}`; },'band');
+  let t=`<table class="rep"><thead><tr><th>Көрсеткіш</th>${list.map(e=>`<th>${esc(e.label)}</th>`).join('')}</tr></thead><tbody>`;
+  t+=row('Барлық оқушы',i=>S[i].n);
+  t+=row('Тапсырды',i=>S[i].present);
+  t+=row('Тапсырмады',i=>S[i].absent||'0');
+  t+=row('Шекті балдан өтпеді',i=>`<span class="${S[i].risk?'down':''}">${S[i].risk}</span>${share(S[i].risk,i)}`,'hl');
+  t+=row('Орташа ұпай',i=>`<b>${fmt(S[i].avg)}</b>`,'hl');
+  t+=`<tr><td colspan="${list.length+1}" class="note" style="padding-top:12px">Балл аралықтары бойынша оқушылар саны</td></tr>`;
+  for(const [lo,hi] of bands) t+=row(lo===0?`${hi+1}-ден төмен`:`${lo}–${hi}`,i=>{ const n=cnt(i,lo,hi); return `${n?`<b>${n}</b>`:'<span class="note">0</span>'}${n?share(n,i):''}`; },'band');
   t+=`</tbody></table>`;
-  return `<div class="secttl" id="sec-report">–Ь–µ–Ї—В–µ–њ –±–Њ–є—Л–љ—И–∞ –ґ–∞–ї–њ—Л –µ—Б–µ–њ</div><div class="card"><h2>–С–∞—А–ї—Л“Ы ${esc(state.ui.tab)} –µ–Љ—В–Є—Е–∞–љ–і–∞—А—Л вАФ ${esc(clsLbl)}</h2><p class="sub">”Ш—А –±–∞“У–∞–љ–і–∞ вАФ –±—Ц—А –µ–Љ—В–Є—Е–∞–љ. –Я–∞–є—Л–Ј вАФ —В–∞–њ—Б—Л—А“У–∞–љ –Њ“Ы—Г—И—Л–ї–∞—А–і—Л“£ “ѓ–ї–µ—Б—Ц.</p><div class="scroll" style="max-height:none">${t}</div></div>`;
+  return `<div class="secttl" id="sec-report">Мектеп бойынша жалпы есеп</div><div class="card"><h2>Барлық ${esc(state.ui.tab)} емтихандары — ${esc(clsLbl)}</h2><p class="sub">Әр бағанда — бір емтихан. Пайыз — тапсырған оқушылардың үлесі.</p><div class="scroll" style="max-height:none">${t}</div></div>`;
 }
 
-/* ================= –Ф–µ“£–≥–µ–є–ї–µ—А ================= */
+/* ================= Деңгейлер ================= */
 function stackRow(label,counts,tipPrefix,full){
   const n=counts.reduce((a,b)=>a+b,0);
-  const seg=counts.map((c,i)=>{ if(!c) return ''; const p=c/n*100; return `<span class="s${i}" style="width:${p}%;background:${LV_COLORS[i]}" data-tip="${esc(`${tipPrefix}\n${LV_NAMES[i]}: ${c} –Њ“Ы—Г—И—Л (${Math.round(p)}%)`)}">${p>=9?c:''}</span>`; }).join('');
+  const seg=counts.map((c,i)=>{ if(!c) return ''; const p=c/n*100; return `<span class="s${i}" style="width:${p}%;background:${LV_COLORS[i]}" data-tip="${esc(`${tipPrefix}\n${LV_NAMES[i]}: ${c} оқушы (${Math.round(p)}%)`)}">${p>=9?c:''}</span>`; }).join('');
   return `<div title="${esc(full||label)}">${esc(label)}</div><div class="stack">${seg}</div><div class="num note">${n}</div>`;
 }
 function levelsHtml(ex,rows,allCls){
   const pres=rows.filter(r=>!r.absent);
   const count=(arr,kind,get)=>{ const c=[0,0,0]; arr.forEach(r=>{ const v=get(r); if(v!=null) c[level(kind,v)]++; }); return c; };
-  const items=[['os','–Ю–°',SUBJ_NAMES.os,r=>r.os],['ms','–Ь–°',SUBJ_NAMES.ms,r=>r.ms],['kt','“Ъ–Ґ',SUBJ_NAMES.kt,r=>r.kt]];
+  const items=[['os','ОС',SUBJ_NAMES.os,r=>r.os],['ms','МС',SUBJ_NAMES.ms,r=>r.ms],['kt','ҚТ',SUBJ_NAMES.kt,r=>r.kt]];
   subjectAvgs(rows).filter(s=>s.key.startsWith('p:')).forEach(s=>items.push(['prof',s.label,s.full,r=>r.prof.find(p=>p.n===s.label)?.v]));
-  items.push(['total','–Ц–∞–ї–њ—Л –±–∞–ї–ї','–Ц–∞–ї–њ—Л –±–∞–ї–ї (140)',r=>r.total]);
+  items.push(['total','Жалпы балл','Жалпы балл (140)',r=>r.total]);
   const leg=`<div class="legend">${LV_NAMES.map((n,i)=>`<span><i style="background:${LV_COLORS[i]}"></i>${n}</span>`).join('')}</div>`;
-  const bounds=tableHtml(['','–Ю–°','–Ь–°','“Ъ–Ґ','–С–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ','–Ц–∞–ї–њ—Л'],LV_NAMES.map((n,i)=>[`<span class="lv lv${i}">${n}</span>`,...['os','ms','kt','prof','total'].map(k=>lvRange(k)[i])]));
-  let h=`<div class="secttl" id="sec-lv">–Ф–µ“£–≥–µ–є–ї–µ—А: –ґ–∞“Ы—Б—Л / –Њ—А—В–∞—И–∞ / —В”©–Љ–µ–љ</div><div class="grid g2">`;
-  h+=`<div class="card"><h2>–Я”Щ–љ–і–µ—А –±–Њ–є—Л–љ—И–∞ –і–µ“£–≥–µ–є–ї–µ—А вАФ ${esc(ex.label)}</h2><p class="sub">”Ш—А –ґ–Њ–ї–∞“Ы—В–∞ вАФ —Б–Њ–ї –њ”Щ–љ–і—Ц —В–∞–њ—Б—Л—А“У–∞–љ –Њ“Ы—Г—И—Л–ї–∞—А. –Ю“£ –ґ–∞“Ы—В–∞ вАФ –Њ“Ы—Г—И—Л —Б–∞–љ—Л.</p>${leg}<div class="sgrid">${items.map(([k,l,f,g])=>stackRow(l,count(pres,k,g),f,f)).join('')}</div><details class="tbl"><summary>–Ф–µ“£–≥–µ–є —И–µ–Ї–∞—А–∞–ї–∞—А—Л (–±–∞–њ—В–∞—Г–ї–∞—А–і–∞ ”©–Ј–≥–µ—А—В—Г–≥–µ –±–Њ–ї–∞–і—Л)</summary>${bounds}</details></div>`;
-  h+=`<div class="card"><h2>–°—Л–љ—Л–њ—В–∞—А –±–Њ–є—Л–љ—И–∞ –і–µ“£–≥–µ–є–ї–µ—А вАФ –ґ–∞–ї–њ—Л –±–∞–ї–ї</h2><p class="sub">${esc(ex.label)} ¬Ј –ґ–∞“Ы—Б—Л: ${lvRange('total')[0]}, –Њ—А—В–∞—И–∞: ${lvRange('total')[1]}, —В”©–Љ–µ–љ: ${lvRange('total')[2]}</p>${leg}<div class="sgrid">${
+  const bounds=tableHtml(['','ОС','МС','ҚТ','Бейіндік пән','Жалпы'],LV_NAMES.map((n,i)=>[`<span class="lv lv${i}">${n}</span>`,...['os','ms','kt','prof','total'].map(k=>lvRange(k)[i])]));
+  let h=`<div class="secttl" id="sec-lv">Деңгейлер: жақсы / орташа / төмен</div><div class="grid g2">`;
+  h+=`<div class="card"><h2>Пәндер бойынша деңгейлер — ${esc(ex.label)}</h2><p class="sub">Әр жолақта — сол пәнді тапсырған оқушылар. Оң жақта — оқушы саны.</p>${leg}<div class="sgrid">${items.map(([k,l,f,g])=>stackRow(l,count(pres,k,g),f,f)).join('')}</div><details class="tbl"><summary>Деңгей шекаралары (баптауларда өзгертуге болады)</summary>${bounds}</details></div>`;
+  h+=`<div class="card"><h2>Сыныптар бойынша деңгейлер — жалпы балл</h2><p class="sub">${esc(ex.label)} · жақсы: ${lvRange('total')[0]}, орташа: ${lvRange('total')[1]}, төмен: ${lvRange('total')[2]}</p>${leg}<div class="sgrid">${
     allCls.map(c=>{ const cr=ex.rows.filter(r=>r.cls===c&&!r.absent); return cr.length?stackRow(c,count(cr,'total',r=>r.total),c):''; }).join('')}</div></div>`;
   return h+`</div>`;
 }
 
-/* ================= –Я”Щ–љ –Љ“±“У–∞–ї—Ц–Љ–і–µ—А—Ц–љ–µ ================= */
+/* ================= Пән мұғалімдеріне ================= */
 const subjVal=(r,key)=> key.startsWith('p:') ? (r.prof.find(p=>p.n===key.slice(2))?.v ?? null) : r[key];
 const subjMax=key=> key.startsWith('p:')?MAX.prof:MAX[key];
 const subjName=key=> key.startsWith('p:')?key.slice(2):SUBJ_NAMES[key];
@@ -726,11 +726,11 @@ function subjectKeys(list){
 function renderTeach(){
   const u=state.ui, list=examsOf(u.tab,u.grade); if(!list.length) return '';
   const keys=subjectKeys(list); if(!keys.includes(u.subj)) u.subj=keys[0];
-  return `<h2 class="bigsec" id="sec-teach">–Я”Щ–љ –±–Њ–є—Л–љ—И–∞ —В–∞–ї–і–∞—Г <small>–Я”Щ–љ –Љ“±“У–∞–ї—Ц–Љ–і–µ—А—Ц–љ–µ: –њ”Щ–љ–і—Ц —В–∞“£–і–∞“£—Л–Ј вАФ —Б–Њ–ї –њ”Щ–љ–і—Ц —В–∞–њ—Б—Л—А–∞—В—Л–љ –±–∞—А–ї—Л“Ы –Њ“Ы—Г—И—Л, –Њ–ї–∞—А–і—Л“£ –±–∞–ї–і–∞—А—Л –ґ”Щ–љ–µ –Ї–µ–ї–µ—Б—Ц –µ–Љ—В–Є—Е–∞–љ“У–∞ –Љ–∞“Ы—Б–∞—В</small></h2>
+  return `<h2 class="bigsec" id="sec-teach">Пән бойынша талдау <small>Пән мұғалімдеріне: пәнді таңдаңыз — сол пәнді тапсыратын барлық оқушы, олардың балдары және келесі емтиханға мақсат</small></h2>
   <div class="card"><div class="row-actions">
-    <label class="f">–Я”Щ–љ <select id="tSubj">${keys.map(k=>`<option value="${esc(k)}" ${k===u.subj?'selected':''}>${esc(subjName(k))}</option>`).join('')}</select></label>
-    <label class="f">–†–µ—В—В–µ—Г <select id="tSort">${[['cls','–°—Л–љ—Л–њ, –∞—В—Л-–ґ”©–љ—Ц'],['last','–°–Њ“£“У—Л –±–∞–ї–ї'],['delta','”®–Ј–≥–µ—А—Ц—Б']].map(([k,l])=>`<option value="${k}" ${u.subjSort===k?'selected':''}>${l}</option>`).join('')}</select></label>
-    <span class="note">–°—Л–љ—Л–њ —Б“ѓ–Ј–≥—Ц—Б—Ц –ґ–Њ“У–∞—А—Л–і–∞</span></div><div id="teachBody"></div></div>`;
+    <label class="f">Пән <select id="tSubj">${keys.map(k=>`<option value="${esc(k)}" ${k===u.subj?'selected':''}>${esc(subjName(k))}</option>`).join('')}</select></label>
+    <label class="f">Реттеу <select id="tSort">${[['cls','Сынып, аты-жөні'],['last','Соңғы балл'],['delta','Өзгеріс']].map(([k,l])=>`<option value="${k}" ${u.subjSort===k?'selected':''}>${l}</option>`).join('')}</select></label>
+    <span class="note">Сынып сүзгісі жоғарыда</span></div><div id="teachBody"></div></div>`;
 }
 function drawTeach(){
   const el=$('#teachBody'); if(!el) return;
@@ -747,25 +747,25 @@ function drawTeach(){
   const clsAvg=list.map(e=>allCls.map(c=>avg(e.rows.filter(r=>r.cls===c&&!r.absent).map(r=>subjVal(r,key)))));
   const usedCls=allCls.filter((c,ci)=>clsAvg.some(a=>a[ci]!=null));
   let h=`<div class="kpis" style="margin:4px 0 14px">
-    <div class="kpi"><div class="l">–Ю“Ы—Г—И—Л–ї–∞—А</div><div class="v">${st.length}</div><div class="d">${esc(subjName(key))} —В–∞–њ—Б—Л—А–∞—В—Л–љ–і–∞—А</div></div>
-    <div class="kpi"><div class="l">–Ю—А—В–∞—И–∞ –±–∞–ї–ї вАФ ${esc(list[lastEi].label)}</div><div class="v">${fmt(avgs[lastEi])}<small> / ${max}</small></div><div class="d">${list.length>1?deltaHtml(avgs[lastEi]-avgs[lastEi-1])+' '+esc(list[lastEi-1].label)+' –µ–Љ—В–Є—Е–∞–љ—Л–Љ–µ–љ':'&nbsp;'}</div></div>
-    <div class="kpi"><div class="l">–Ф–µ“£–≥–µ–є–ї–µ—А вАФ ${esc(list[lastEi].label)}</div><div class="v" style="font-size:20px">${LV_NAMES.map((n,i)=>`<span class="lv lv${i}" title="${n}">${lvC[i]}</span>`).join(' ')}</div><div class="d">–ґ–∞“Ы—Б—Л ¬Ј –Њ—А—В–∞—И–∞ ¬Ј —В”©–Љ–µ–љ</div></div>
-    <div class="kpi"><div class="l">–Ь–∞“Ы—Б–∞—В“Ы–∞ –ґ–µ—В–Ї–µ–љ–і–µ—А</div><div class="v">${withGoal.length?pct(met/withGoal.length):'вАФ'}</div><div class="d">${met} / ${withGoal.length} ¬Ј –Љ–∞“Ы—Б–∞—В = –∞–ї–і—Л“£“У—Л –±–∞–ї–ї +${step}</div></div>
+    <div class="kpi"><div class="l">Оқушылар</div><div class="v">${st.length}</div><div class="d">${esc(subjName(key))} тапсыратындар</div></div>
+    <div class="kpi"><div class="l">Орташа балл — ${esc(list[lastEi].label)}</div><div class="v">${fmt(avgs[lastEi])}<small> / ${max}</small></div><div class="d">${list.length>1?deltaHtml(avgs[lastEi]-avgs[lastEi-1])+' '+esc(list[lastEi-1].label)+' емтиханымен':'&nbsp;'}</div></div>
+    <div class="kpi"><div class="l">Деңгейлер — ${esc(list[lastEi].label)}</div><div class="v" style="font-size:20px">${LV_NAMES.map((n,i)=>`<span class="lv lv${i}" title="${n}">${lvC[i]}</span>`).join(' ')}</div><div class="d">жақсы · орташа · төмен</div></div>
+    <div class="kpi"><div class="l">Мақсатқа жеткендер</div><div class="v">${withGoal.length?pct(met/withGoal.length):'—'}</div><div class="d">${met} / ${withGoal.length} · мақсат = алдыңғы балл +${step}</div></div>
   </div>`;
-  h+=`${legendHtml(list.map((e,i)=>({name:e.label,color:COLORS[i%8]})))}<div class="chart" id="chTeach"></div><p class="note" style="margin:4px 0 12px">–°—Л–љ—Л–њ—В–∞—А –±–Њ–є—Л–љ—И–∞ –Њ—А—В–∞—И–∞ –±–∞–ї–ї (—Б—Л–љ—Л–њ —Б“ѓ–Ј–≥—Ц—Б—Ц–љ–µ —В”Щ—Г–µ–ї—Б—Ц–Ј)</p>`;
-  h+=`<div class="scroll" style="max-height:560px"><table><thead><tr><th>#</th><th>–Р—В—Л-–ґ”©–љ—Ц</th><th>–°—Л–љ—Л–њ</th>${list.map(e=>`<th class="n">${esc(e.label)}</th>`).join('')}<th class="n">”®–Ј–≥–µ—А—Ц—Б</th><th>–Р–ї–і—Л“£“У—Л –Љ–∞“Ы—Б–∞—В</th><th class="n">–Ъ–µ–ї–µ—Б—Ц –Љ–∞“Ы—Б–∞—В</th></tr></thead><tbody>${
-    st.map((s,i)=>`<tr class="click" data-sid="${esc(s.sid)}"><td class="note">${i+1}</td><td>${esc(s.name)}</td><td>${s.cls}</td>${s.v.map(v=>`<td class="n">${lvCell(kind,v)}</td>`).join('')}<td class="n">${s.delta!=null?deltaHtml(s.delta,0):'<span class="note">вАФ</span>'}</td><td>${s.prevGoal==null?'<span class="note">вАФ</span>':s.last>=s.prevGoal?`<span class="chip ok">вЬУ ${s.prevGoal}</span>`:`<span class="chip bad">вЬЧ ${s.prevGoal}</span>`}</td><td class="n"><b>${s.goal}</b></td></tr>`).join('')
-  }<tr><td></td><td><b>–Ю—А—В–∞—И–∞</b></td><td></td>${avgs.map(a=>`<td class="n"><b>${fmt(a)}</b></td>`).join('')}<td colspan="3"></td></tr></tbody></table></div>`;
+  h+=`${legendHtml(list.map((e,i)=>({name:e.label,color:COLORS[i%8]})))}<div class="chart" id="chTeach"></div><p class="note" style="margin:4px 0 12px">Сыныптар бойынша орташа балл (сынып сүзгісіне тәуелсіз)</p>`;
+  h+=`<div class="scroll" style="max-height:560px"><table><thead><tr><th>#</th><th>Аты-жөні</th><th>Сынып</th>${list.map(e=>`<th class="n">${esc(e.label)}</th>`).join('')}<th class="n">Өзгеріс</th><th>Алдыңғы мақсат</th><th class="n">Келесі мақсат</th></tr></thead><tbody>${
+    st.map((s,i)=>`<tr class="click" data-sid="${esc(s.sid)}"><td class="note">${i+1}</td><td>${esc(s.name)}</td><td>${s.cls}</td>${s.v.map(v=>`<td class="n">${lvCell(kind,v)}</td>`).join('')}<td class="n">${s.delta!=null?deltaHtml(s.delta,0):'<span class="note">—</span>'}</td><td>${s.prevGoal==null?'<span class="note">—</span>':s.last>=s.prevGoal?`<span class="chip ok">✓ ${s.prevGoal}</span>`:`<span class="chip bad">✗ ${s.prevGoal}</span>`}</td><td class="n"><b>${s.goal}</b></td></tr>`).join('')
+  }<tr><td></td><td><b>Орташа</b></td><td></td>${avgs.map(a=>`<td class="n"><b>${fmt(a)}</b></td>`).join('')}<td colspan="3"></td></tr></tbody></table></div>`;
   el.innerHTML=h;
-  barChart($('#chTeach'),{cats:usedCls,series:list.map((e,i)=>({name:e.label,color:COLORS[i%8],values:usedCls.map(c=>clsAvg[i][allCls.indexOf(c)])})),yMax:max,h:240,tip:(ci,si,v)=>`${usedCls[ci]} ¬Ј ${list[si].label}\n${subjName(key)}: ${fmt(v)} / ${max}`});
+  barChart($('#chTeach'),{cats:usedCls,series:list.map((e,i)=>({name:e.label,color:COLORS[i%8],values:usedCls.map(c=>clsAvg[i][allCls.indexOf(c)])})),yMax:max,h:240,tip:(ci,si,v)=>`${usedCls[ci]} · ${list[si].label}\n${subjName(key)}: ${fmt(v)} / ${max}`});
   el.querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>openStudent(u.grade,tr.dataset.sid));
 }
 
-/* ================= –Ц–∞–ї–њ—Л –Ї–µ—Б—В–µ ================= */
+/* ================= Жалпы кесте ================= */
 function renderPivot(){
   const u=state.ui, list=examsOf(u.tab,u.grade); if(!list.length) return '';
-  return `<h2 class="bigsec" id="sec-pivot">–Ц–∞–ї–њ—Л –Ї–µ—Б—В–µ <small>–С–∞—А–ї—Л“Ы –Њ“Ы—Г—И—Л √Ч –±–∞—А–ї—Л“Ы ${esc(u.tab)} –µ–Љ—В–Є—Е–∞–љ–і–∞—А—Л, ”Щ—А –њ”Щ–љ –±–Њ–є—Л–љ—И–∞</small></h2>
-  <div class="card"><div class="row-actions"><input type="search" id="pvQ" placeholder="–Р—В—Л-–ґ”©–љ—Ц –±–Њ–є—Л–љ—И–∞ —Ц–Ј–і–µ—ГвА¶" value="${esc(u.pvQ)}" style="min-width:260px"><button class="btn" id="pvCsv">вђЗ Excel-–≥–µ –ґ“ѓ–Ї—В–µ—Г (CSV)</button><span class="note" id="pvCnt"></span></div>
+  return `<h2 class="bigsec" id="sec-pivot">Жалпы кесте <small>Барлық оқушы × барлық ${esc(u.tab)} емтихандары, әр пән бойынша</small></h2>
+  <div class="card"><div class="row-actions"><input type="search" id="pvQ" placeholder="Аты-жөні бойынша іздеу…" value="${esc(u.pvQ)}" style="min-width:260px"><button class="btn" id="pvCsv">⬇ Excel-ге жүктеу (CSV)</button><span class="note" id="pvCnt"></span></div>
   <div class="scroll" id="pvTable" style="max-height:640px"></div></div>`;
 }
 function pivotData(){
@@ -775,30 +775,30 @@ function pivotData(){
   let st=[...map.values()].map(s=>{ const lastP=[...s.rows].reverse().find(r=>r&&!r.absent&&r.prof.length); s.profs=lastP?lastP.prof.map(p=>p.n):[]; s.name=stName(u.grade,s.sid); return s; });
   const q=u.pvQ.toLowerCase().trim(); if(q) st=st.filter(s=>s.name.toLowerCase().includes(q)||fold(s.name.toLowerCase()).includes(fold(q)));
   st.sort((a,b)=>a.cls.localeCompare(b.cls,'kk')||a.name.localeCompare(b.name,'kk'));
-  const groups=[['os','–Ю–°',r=>r.os],['ms','–Ь–°',r=>r.ms],['kt','“Ъ–Ґ',r=>r.kt],['prof','–Я”Щ–љ-1',(r,s)=>r.prof.find(p=>p.n===s.profs[0])?.v],['prof','–Я”Щ–љ-2',(r,s)=>r.prof.find(p=>p.n===s.profs[1])?.v],['total','–Ц–∞–ї–њ—Л',r=>r.total]];
+  const groups=[['os','ОС',r=>r.os],['ms','МС',r=>r.ms],['kt','ҚТ',r=>r.kt],['prof','Пән-1',(r,s)=>r.prof.find(p=>p.n===s.profs[0])?.v],['prof','Пән-2',(r,s)=>r.prof.find(p=>p.n===s.profs[1])?.v],['total','Жалпы',r=>r.total]];
   return {list,st,groups};
 }
 function drawPivot(){
   const el=$('#pvTable'); if(!el) return;
   const {list,st,groups}=pivotData();
-  const val=(s,ei,g)=>{ const r=s.rows[ei]; if(!r) return ''; if(r.absent) return '<span class="note">вАУ</span>'; return lvCell(g[0],g[2](r,s)??null); };
-  el.innerHTML=`<table class="pv"><thead><tr><th class="sticky" rowspan="2">–Р—В—Л-–ґ”©–љ—Ц</th><th rowspan="2">–°—Л–љ—Л–њ</th><th rowspan="2">–С–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ–і–µ—А</th>${groups.map(g=>`<th class="g" colspan="${list.length}">${g[1]}</th>`).join('')}</tr>
+  const val=(s,ei,g)=>{ const r=s.rows[ei]; if(!r) return ''; if(r.absent) return '<span class="note">–</span>'; return lvCell(g[0],g[2](r,s)??null); };
+  el.innerHTML=`<table class="pv"><thead><tr><th class="sticky" rowspan="2">Аты-жөні</th><th rowspan="2">Сынып</th><th rowspan="2">Бейіндік пәндер</th>${groups.map(g=>`<th class="g" colspan="${list.length}">${g[1]}</th>`).join('')}</tr>
     <tr>${groups.map(()=>list.map((e,i)=>`<th class="${i===0?'g':''}" style="font-weight:500">${esc(e.label)}</th>`).join('')).join('')}</tr></thead><tbody>${
     st.map(s=>`<tr class="click" data-sid="${esc(s.sid)}"><td class="sticky">${esc(s.name)}</td><td>${s.cls}</td><td class="note" style="text-align:left">${esc(s.profs.map(shortLbl).join(' + '))}</td>${groups.map(g=>list.map((e,ei)=>`<td class="${ei===0?'g':''}">${val(s,ei,g)}</td>`).join('')).join('')}</tr>`).join('')}</tbody></table>`;
-  $('#pvCnt').textContent=`${st.length} –Њ“Ы—Г—И—Л ¬Ј ¬ЂвАУ¬ї вАФ “Ы–∞—В—Л—Б–њ–∞“У–∞–љ`;
+  $('#pvCnt').textContent=`${st.length} оқушы · «–» — қатыспаған`;
   el.querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>openStudent(state.ui.grade,tr.dataset.sid));
 }
 function exportPivotCsv(){
   const {list,st,groups}=pivotData(); const u=state.ui;
   const q=v=>{ v=v==null?'':String(v); return /[;"\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v; };
-  const head=['–Р—В—Л-–ґ”©–љ—Ц','–°—Л–љ—Л–њ','–С–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ–і–µ—А',...groups.flatMap(g=>list.map(e=>`${g[1]} ${e.label}`))];
+  const head=['Аты-жөні','Сынып','Бейіндік пәндер',...groups.flatMap(g=>list.map(e=>`${g[1]} ${e.label}`))];
   const lines=[head.map(q).join(';')];
   st.forEach(s=>lines.push([s.name,s.cls,s.profs.join(' + '),...groups.flatMap(g=>list.map((e,ei)=>{ const r=s.rows[ei]; if(!r) return ''; if(r.absent) return '-'; return g[2](r,s)??''; }))].map(q).join(';')));
-  const blob=new Blob(['пїњ'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${u.grade}-—Б—Л–љ—Л–њ ${u.tab} –ґ–∞–ї–њ—Л –Ї–µ—Б—В–µ${u.cls!=='all'?' '+u.cls:''}.csv`; document.body.appendChild(a); a.click(); a.remove();
+  const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`${u.grade}-сынып ${u.tab} жалпы кесте${u.cls!=='all'?' '+u.cls:''}.csv`; document.body.appendChild(a); a.click(); a.remove();
 }
 
-/* ================= –°–∞–ї—Л—Б—В—Л—А—Г ================= */
+/* ================= Салыстыру ================= */
 function renderCompare(){
   const u=state.ui, all=examsOf(u.tab,u.grade);
   if(all.length<2) return '';
@@ -812,93 +812,93 @@ function renderCompare(){
   const up=pairs.filter(p=>p.d>0).length, down=pairs.filter(p=>p.d<0).length, same=pairs.length-up-down;
   const newRisk=pairs.filter(p=>!fails(p.a).length&&fails(p.b).length), outRisk=pairs.filter(p=>fails(p.a).length&&!fails(p.b).length);
   const cA='var(--s1)', cB='var(--s2)';
-  let h=`<h2 class="bigsec" id="sec-cmp">–Х–Љ—В–Є—Е–∞–љ–і–∞—А–і—Л —Б–∞–ї—Л—Б—В—Л—А—Г</h2><div class="card"><div class="row-actions" style="margin:0">
-     <label class="f">–С—Ц—А—Ц–љ—И—Ц –µ–Љ—В–Є—Е–∞–љ <select id="cmpA">${opt(u.cmpA)}</select></label> <span>вЖТ</span>
-     <label class="f">–Х–Ї—Ц–љ—И—Ц –µ–Љ—В–Є—Е–∞–љ <select id="cmpB">${opt(u.cmpB)}</select></label>
-     <span class="note">–Х–Ї—Ц –µ–Љ—В–Є—Е–∞–љ“У–∞ –і–∞ “Ы–∞—В—Л—Б“Ы–∞–љ ${pairs.length} –Њ“Ы—Г—И—Л —Б–∞–ї—Л—Б—В—Л—А—Л–ї–∞–і—Л</span></div></div>`;
-  h+=`<div class="secttl">${esc(A.label)} вЖТ ${esc(B.label)}</div><div class="kpis">
-    <div class="kpi"><div class="l">–Ю—А—В–∞—И–∞ –±–∞–ї–ї</div><div class="v">${fmt(SA.avg)} вЖТ ${fmt(SB.avg)}</div><div class="d">${deltaHtml(SB.avg-SA.avg)}</div></div>
-    <div class="kpi"><div class="l">”®—В–Ї–µ–љ–і–µ—А “ѓ–ї–µ—Б—Ц</div><div class="v">${pct(SA.pass)} вЖТ ${pct(SB.pass)}</div><div class="d">${deltaHtml((SB.pass-SA.pass)*100,0,' –њ.')}</div></div>
-    <div class="kpi"><div class="l">–С–∞–ї—Л ”©—Б–Ї–µ–љ–і–µ—А</div><div class="v up">${up}</div><div class="d">${pct(pairs.length?up/pairs.length:null)} ¬Ј ”©–Ј–≥–µ—А–Љ–µ–≥–µ–љ: ${same}</div></div>
-    <div class="kpi"><div class="l">–С–∞–ї—Л —В”©–Љ–µ–љ–і–µ–≥–µ–љ–і–µ—А</div><div class="v down">${down}</div><div class="d">${pct(pairs.length?down/pairs.length:null)}</div></div>
-    <div class="kpi"><div class="l">“Ъ–∞—Г—Ц–њ —В–Њ–±—Л–љ–∞ –ґ–∞“£–∞–і–∞–љ —В“ѓ—Б–Ї–µ–љ–і–µ—А</div><div class="v ${newRisk.length?'down':''}">${newRisk.length}</div><div class="d">“Ы–∞—Г—Ц–њ —В–Њ–±—Л–љ–∞–љ —И—Л“Ы“Ы–∞–љ–і–∞—А: <span class="up">${outRisk.length}</span></div></div>
+  let h=`<h2 class="bigsec" id="sec-cmp">Емтихандарды салыстыру</h2><div class="card"><div class="row-actions" style="margin:0">
+     <label class="f">Бірінші емтихан <select id="cmpA">${opt(u.cmpA)}</select></label> <span>→</span>
+     <label class="f">Екінші емтихан <select id="cmpB">${opt(u.cmpB)}</select></label>
+     <span class="note">Екі емтиханға да қатысқан ${pairs.length} оқушы салыстырылады</span></div></div>`;
+  h+=`<div class="secttl">${esc(A.label)} → ${esc(B.label)}</div><div class="kpis">
+    <div class="kpi"><div class="l">Орташа балл</div><div class="v">${fmt(SA.avg)} → ${fmt(SB.avg)}</div><div class="d">${deltaHtml(SB.avg-SA.avg)}</div></div>
+    <div class="kpi"><div class="l">Өткендер үлесі</div><div class="v">${pct(SA.pass)} → ${pct(SB.pass)}</div><div class="d">${deltaHtml((SB.pass-SA.pass)*100,0,' п.')}</div></div>
+    <div class="kpi"><div class="l">Балы өскендер</div><div class="v up">${up}</div><div class="d">${pct(pairs.length?up/pairs.length:null)} · өзгермеген: ${same}</div></div>
+    <div class="kpi"><div class="l">Балы төмендегендер</div><div class="v down">${down}</div><div class="d">${pct(pairs.length?down/pairs.length:null)}</div></div>
+    <div class="kpi"><div class="l">Қауіп тобына жаңадан түскендер</div><div class="v ${newRisk.length?'down':''}">${newRisk.length}</div><div class="d">қауіп тобынан шыққандар: <span class="up">${outRisk.length}</span></div></div>
   </div>`;
-  // –Я”Щ–љ–і–µ—А
+  // Пәндер
   const sa=subjectAvgs(ra), sb=subjectAvgs(rb); const keys=[...new Set([...sa,...sb].map(s=>s.key))];
   const lab=k=>(sa.find(s=>s.key===k)||sb.find(s=>s.key===k)).label;
   const val=(arr,k)=>{const x=arr.find(s=>s.key===k); return x&&x.avg!=null?x.avg/x.max*100:null;};
   const sSeries=[{name:A.label,color:cA,values:keys.map(k=>val(sa,k))},{name:B.label,color:cB,values:keys.map(k=>val(sb,k))}];
   const cls=classesOf(u.grade).filter(c=>A.rows.some(r=>r.cls===c)||B.rows.some(r=>r.cls===c));
   const cSeries=[{name:A.label,color:cA,values:cls.map(c=>summarize(A.rows.filter(r=>r.cls===c)).avg)},{name:B.label,color:cB,values:cls.map(c=>summarize(B.rows.filter(r=>r.cls===c)).avg)}];
-  h+=`<div class="secttl">–Я”Щ–љ–і–µ—А –Љ–µ–љ —Б—Л–љ—Л–њ—В–∞—А</div><div class="grid g2">`;
-  h+=chartCard('cmpSubj','–Я”Щ–љ–і–µ—А–і—Ц“£ –Њ—А—Л–љ–і–∞–ї—Г –њ–∞–є—Л–Ј—Л','–Ю—А—В–∞—И–∞ –±–∞–ї–ї √Ј –Љ–∞–Ї—Б–Є–Љ—Г–Љ –±–∞–ї–ї',legendHtml(sSeries),tableHtml(['–Я”Щ–љ',A.label,B.label,'”®–Ј–≥–µ—А—Ц—Б'],keys.map((k,i)=>[esc(lab(k)),sSeries[0].values[i]==null?'вАФ':Math.round(sSeries[0].values[i])+'%',sSeries[1].values[i]==null?'вАФ':Math.round(sSeries[1].values[i])+'%',sSeries[0].values[i]!=null&&sSeries[1].values[i]!=null?deltaHtml(sSeries[1].values[i]-sSeries[0].values[i],0,' –њ.'):''])));
-  h+=chartCard('cmpCls','–°—Л–љ—Л–њ—В–∞—А–і—Л“£ –Њ—А—В–∞—И–∞ –±–∞–ї—Л','–С–∞—А–ї—Л“Ы —Б—Л–љ—Л–њ—В–∞—А (—Б—Л–љ—Л–њ —Б“ѓ–Ј–≥—Ц—Б—Ц–љ–µ —В”Щ—Г–µ–ї—Б—Ц–Ј)',legendHtml(cSeries),tableHtml(['–°—Л–љ—Л–њ',A.label,B.label,'”®–Ј–≥–µ—А—Ц—Б'],cls.map((c,i)=>[c,fmt(cSeries[0].values[i]),fmt(cSeries[1].values[i]),cSeries[0].values[i]!=null&&cSeries[1].values[i]!=null?deltaHtml(cSeries[1].values[i]-cSeries[0].values[i]):''])));
+  h+=`<div class="secttl">Пәндер мен сыныптар</div><div class="grid g2">`;
+  h+=chartCard('cmpSubj','Пәндердің орындалу пайызы','Орташа балл ÷ максимум балл',legendHtml(sSeries),tableHtml(['Пән',A.label,B.label,'Өзгеріс'],keys.map((k,i)=>[esc(lab(k)),sSeries[0].values[i]==null?'—':Math.round(sSeries[0].values[i])+'%',sSeries[1].values[i]==null?'—':Math.round(sSeries[1].values[i])+'%',sSeries[0].values[i]!=null&&sSeries[1].values[i]!=null?deltaHtml(sSeries[1].values[i]-sSeries[0].values[i],0,' п.'):''])));
+  h+=chartCard('cmpCls','Сыныптардың орташа балы','Барлық сыныптар (сынып сүзгісіне тәуелсіз)',legendHtml(cSeries),tableHtml(['Сынып',A.label,B.label,'Өзгеріс'],cls.map((c,i)=>[c,fmt(cSeries[0].values[i]),fmt(cSeries[1].values[i]),cSeries[0].values[i]!=null&&cSeries[1].values[i]!=null?deltaHtml(cSeries[1].values[i]-cSeries[0].values[i]):''])));
   h+=`</div>`;
-  charts.push({id:'cmpSubj',fn:el=>barChart(el,{cats:keys.map(k=>shortLbl(lab(k))),tip:(ci,si,v)=>`${lab(keys[ci])}\n${sSeries[si].name}: ${Math.round(v)}%`,series:sSeries,yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'вАФ':Math.round(v)+'%'})});
-  charts.push({id:'cmpCls',fn:el=>barChart(el,{cats:cls,series:cSeries,yMax:MAX.total,ref:{v:state.th.total,label:`—И–µ–Ї—В—Ц –±–∞–ї–ї ${state.th.total}`}})});
-  // ”®–Ј–≥–µ—А—Ц—Б —В–∞—А–∞–ї—Г—Л
+  charts.push({id:'cmpSubj',fn:el=>barChart(el,{cats:keys.map(k=>shortLbl(lab(k))),tip:(ci,si,v)=>`${lab(keys[ci])}\n${sSeries[si].name}: ${Math.round(v)}%`,series:sSeries,yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'—':Math.round(v)+'%'})});
+  charts.push({id:'cmpCls',fn:el=>barChart(el,{cats:cls,series:cSeries,yMax:MAX.total,ref:{v:state.th.total,label:`шекті балл ${state.th.total}`}})});
+  // Өзгеріс таралуы
   const dbins=[]; for(let b=-40;b<40;b+=10) dbins.push({lo:b,hi:b+9,n:0});
   pairs.forEach(p=>{ let i=Math.floor((p.d+40)/10); i=Math.max(0,Math.min(dbins.length-1,i)); dbins[i].n++; });
-  const dl=b=>b.lo===-40?'вЙ§ вИТ31':b.hi===39?'вЙ• +30':`${b.lo>0?'+':''}${b.lo}вА¶${b.hi>0?'+':''}${b.hi}`;
+  const dl=b=>b.lo===-40?'≤ −31':b.hi===39?'≥ +30':`${b.lo>0?'+':''}${b.lo}…${b.hi>0?'+':''}${b.hi}`;
   const gr=u.grade;
-  const lst=(arr)=>tableHtml(['–Р—В—Л-–ґ”©–љ—Ц','–°—Л–љ—Л–њ',A.label,B.label,'”®–Ј–≥–µ—А—Ц—Б'],arr.map(p=>[`<a href="#" data-sid="${esc(p.b.sid)}">${esc(stName(gr,p.b.sid))}</a>`,p.b.cls,p.a.total,`<b>${p.b.total}</b>`,deltaHtml(p.d,0)]));
-  h+=`<div class="secttl">–Ю“Ы—Г—И—Л–ї–∞—А–і—Л“£ ”©–Ј–≥–µ—А—Ц—Б—Ц</div><div class="grid g2">`;
-  h+=chartCard('cmpDelta','–С–∞–ї–ї ”©–Ј–≥–µ—А—Ц—Б—Ц–љ—Ц“£ —В–∞—А–∞–ї—Г—Л','–Э–µ—И–µ –Њ“Ы—Г—И—Л–љ—Л“£ –±–∞–ї—Л “Ы–∞–љ—И–∞“У–∞ ”©–Ј–≥–µ—А–і—Ц',legendHtml([{name:'–Ґ”©–Љ–µ–љ–і–µ–≥–µ–љ',color:'var(--crit)'},{name:'”®—Б–Ї–µ–љ',color:'var(--good)'}]),tableHtml(['”®–Ј–≥–µ—А—Ц—Б','–Ю“Ы—Г—И—Л–ї–∞—А'],dbins.map(b=>[dl(b),b.n])));
-  h+=`<div class="card"><h2>“Ъ–∞—Г—Ц–њ —В–Њ–±—Л–љ–∞ –ґ–∞“£–∞–і–∞–љ —В“ѓ—Б–Ї–µ–љ–і–µ—А</h2><p class="sub">${esc(A.label)}-–і–µ ”©—В–Ї–µ–љ, ${esc(B.label)}-–і–µ ”©—В–њ–µ–≥–µ–љ</p><div class="scroll" style="max-height:330px">${newRisk.length?tableHtml(['–Р—В—Л-–ґ”©–љ—Ц','–°—Л–љ—Л–њ',A.label,B.label,'–°–µ–±–µ–±—Ц'],newRisk.map(p=>[`<a href="#" data-sid="${esc(p.b.sid)}">${esc(stName(gr,p.b.sid))}</a>`,p.b.cls,p.a.total,`<b>${p.b.total}</b>`,fails(p.b).map(f=>`<span class="chip bad">${esc(f)}</span>`).join('')])):'<p class="note" style="padding:10px">–Ц–Њ“Ы вЬУ</p>'}</div></div>`;
-  h+=`<div class="card"><h2>–Х“£ –Ї”©–њ ”©—Б–Ї–µ–љ 10 –Њ“Ы—Г—И—Л</h2>${lst([...pairs].sort((a,b)=>b.d-a.d).filter(p=>p.d>0).slice(0,10))}</div>`;
-  h+=`<div class="card"><h2>–Х“£ –Ї”©–њ —В”©–Љ–µ–љ–і–µ–≥–µ–љ 10 –Њ“Ы—Г—И—Л</h2>${lst([...pairs].sort((a,b)=>a.d-b.d).filter(p=>p.d<0).slice(0,10))}</div>`;
+  const lst=(arr)=>tableHtml(['Аты-жөні','Сынып',A.label,B.label,'Өзгеріс'],arr.map(p=>[`<a href="#" data-sid="${esc(p.b.sid)}">${esc(stName(gr,p.b.sid))}</a>`,p.b.cls,p.a.total,`<b>${p.b.total}</b>`,deltaHtml(p.d,0)]));
+  h+=`<div class="secttl">Оқушылардың өзгерісі</div><div class="grid g2">`;
+  h+=chartCard('cmpDelta','Балл өзгерісінің таралуы','Неше оқушының балы қаншаға өзгерді',legendHtml([{name:'Төмендеген',color:'var(--crit)'},{name:'Өскен',color:'var(--good)'}]),tableHtml(['Өзгеріс','Оқушылар'],dbins.map(b=>[dl(b),b.n])));
+  h+=`<div class="card"><h2>Қауіп тобына жаңадан түскендер</h2><p class="sub">${esc(A.label)}-де өткен, ${esc(B.label)}-де өтпеген</p><div class="scroll" style="max-height:330px">${newRisk.length?tableHtml(['Аты-жөні','Сынып',A.label,B.label,'Себебі'],newRisk.map(p=>[`<a href="#" data-sid="${esc(p.b.sid)}">${esc(stName(gr,p.b.sid))}</a>`,p.b.cls,p.a.total,`<b>${p.b.total}</b>`,fails(p.b).map(f=>`<span class="chip bad">${esc(f)}</span>`).join('')])):'<p class="note" style="padding:10px">Жоқ ✓</p>'}</div></div>`;
+  h+=`<div class="card"><h2>Ең көп өскен 10 оқушы</h2>${lst([...pairs].sort((a,b)=>b.d-a.d).filter(p=>p.d>0).slice(0,10))}</div>`;
+  h+=`<div class="card"><h2>Ең көп төмендеген 10 оқушы</h2>${lst([...pairs].sort((a,b)=>a.d-b.d).filter(p=>p.d<0).slice(0,10))}</div>`;
   h+=`</div>`;
-  charts.push({id:'cmpDelta',fn:el=>barChart(el,{cats:dbins.map(dl),series:[{name:'–Ю“Ы—Г—И—Л–ї–∞—А',color:'var(--good)',values:dbins.map(b=>b.n)}],labels:true,skipLabels:true,vFmt:v=>String(v),barColor:ci=>dbins[ci].hi<0?'var(--crit)':(dbins[ci].lo<0?'var(--muted)':null),tip:(ci,si,v)=>`”®–Ј–≥–µ—А—Ц—Б ${dl(dbins[ci])} –±–∞–ї–ї\n${v} –Њ“Ы—Г—И—Л`})});
+  charts.push({id:'cmpDelta',fn:el=>barChart(el,{cats:dbins.map(dl),series:[{name:'Оқушылар',color:'var(--good)',values:dbins.map(b=>b.n)}],labels:true,skipLabels:true,vFmt:v=>String(v),barColor:ci=>dbins[ci].hi<0?'var(--crit)':(dbins[ci].lo<0?'var(--muted)':null),tip:(ci,si,v)=>`Өзгеріс ${dl(dbins[ci])} балл\n${v} оқушы`})});
   return h;
 }
 
-/* ================= –Ю“Ы—Г—И—Л –Ї–∞—А—В–∞—Б—Л ================= */
+/* ================= Оқушы картасы ================= */
 function openStudent(grade,sid){
   const st=state.reg[grade]?.students[sid]; if(!st) return;
-  // –Ґ–∞–±–µ–ї—М: –С–° –ґ”Щ–љ–µ –Я“Ъ–° –±—Ц—А–≥–µ, —Г–∞“Ы—Л—В —А–µ—В—Ц–Љ–µ–љ (–Ф–Р–° вЖТ –Я“Ъ–°-1 вЖТ –С–°-1 вЖТ –Я“Ъ–°-2 вЖТ –С–°-2 вА¶)
-  const ex=[...examsOf('–С–°',grade),...examsOf('–Я“Ъ–°',grade)].sort((a,b)=>(a.num*2+(a.type==='–С–°'?1:0))-(b.num*2+(b.type==='–С–°'?1:0)));
+  // Табель: БС және ПҚС бірге, уақыт ретімен (ДАС → ПҚС-1 → БС-1 → ПҚС-2 → БС-2 …)
+  const ex=[...examsOf('БС',grade),...examsOf('ПҚС',grade)].sort((a,b)=>(a.num*2+(a.type==='БС'?1:0))-(b.num*2+(b.type==='БС'?1:0)));
   const rec=ex.map(e=>({e,r:e.rows.find(r=>r.sid===sid)})).filter(x=>x.r);
-  $('#stTitle').textContent=`–Ю“Ы—Г—И—Л —В–∞–±–µ–ї—Ц вАФ ${st.name}`;
+  $('#stTitle').textContent=`Оқушы табелі — ${st.name}`;
   const T=state.th;
   const profNames=[...new Set(rec.flatMap(x=>x.r.prof.map(p=>p.n)))];
   const present=rec.filter(x=>!x.r.absent);
   const lastOf=t=>[...present].reverse().find(x=>x.e.type===t);
   const best=present.length?present.reduce((a,b)=>b.r.total>a.r.total?b:a):null;
-  let h=`<div class="tabel-head"><div><b>${esc(st.name)}</b><br>${esc(st.cls)} —Б—Л–љ—Л–њ ¬Ј ${esc(profNames.join(' + ')||'вАФ')}</div>
-    <div style="text-align:right">–Х–Љ—В–Є—Е–∞–љ –љ”Щ—В–Є–ґ–µ–ї–µ—А—Ц —В—Г—А–∞–ї—Л –∞“Ы–њ–∞—А–∞—В<br>–С–∞—Б—Л–ї“У–∞–љ –Ї“ѓ–љ—Ц: ${new Date().toLocaleDateString('ru-RU')}</div></div>
-    <div class="row-actions noprint"><button class="btn" id="btnPrint">рЯЦ® –С–∞—Б—Л–њ —И—Л“У–∞—А—Г / PDF</button></div>
-    <div class="kpis" style="margin-bottom:14px">${['–С–°','–Я“Ъ–°'].map(t=>{ const l=lastOf(t); return `<div class="kpi"><div class="l">–°–Њ“£“У—Л ${t}</div><div class="v">${l?lvCell('total',l.r.total):'вАФ'}</div><div class="d">${l?esc(l.e.label):'—В–∞–њ—Б—Л—А–Љ–∞“У–∞–љ'}</div></div>`; }).join('')}
-    <div class="kpi"><div class="l">–Х“£ –ґ–Њ“У–∞—А—Л –±–∞–ї–ї</div><div class="v">${best?best.r.total:'вАФ'}</div><div class="d">${best?esc(best.e.label):''}</div></div>
-    <div class="kpi"><div class="l">“Ъ–∞—В—Л—Б“Ы–∞–љ –µ–Љ—В–Є—Е–∞–љ–і–∞—А</div><div class="v">${present.length}<small> / ${rec.length}</small></div><div class="d">&nbsp;</div></div></div>`;
-  h+=`<div class="legend"><span><i style="background:var(--s1)"></i>–С–°</span><span><i style="background:var(--s2)"></i>–Я“Ъ–°</span><span><i class="dash"></i>–®–µ–Ї—В—Ц –±–∞–ї–ї (${T.total})</span></div><div class="chart" id="stChart"></div>`;
-  h+=`<div class="scroll" style="margin-top:14px">${tableHtml(['–Х–Љ—В–Є—Е–∞–љ','–Ю–° (10)','–Ь–° (10)','“Ъ–Ґ (20)',...profNames.map(n=>`${n} (50)`),'–Ц–∞–ї–њ—Л (140)','–®–µ–Ї—В—Ц –±–∞–ї–ї'],rec.map(({e,r})=>r.absent?[`<b>${e.label}</b>`,'<span class="note">“Ы–∞—В—Л—Б–њ–∞“У–∞–љ</span>','','',...profNames.map(()=>''),'','']:
-     [`<b>${e.label}</b>`,lvCell('os',r.os),lvCell('ms',r.ms),lvCell('kt',r.kt),...profNames.map(n=>{const p=r.prof.find(p=>p.n===n); return p?lvCell('prof',p.v):'вАФ';}),lvCell('total',r.total),fails(r).length?fails(r).map(f=>`<span class="chip bad">${esc(f)}</span>`).join(''):'<span class="chip ok">вЬУ ”©—В—В—Ц</span>']))}</div>
-    <p class="note" style="margin:6px 0 0">–Ґ“ѓ—Б—В–µ—А: <span class="lv lv0">–ґ–∞“Ы—Б—Л</span> <span class="lv lv1">–Њ—А—В–∞—И–∞</span> <span class="lv lv2">—В”©–Љ–µ–љ</span></p>`;
-  // –њ”Щ–љ–і–µ—А –њ—А–Њ—Д–Є–ї—Ц —Б–Њ“£“У—Л –µ–Љ—В–Є—Е–∞–љ –±–Њ–є—Л–љ—И–∞
+  let h=`<div class="tabel-head"><div><b>${esc(st.name)}</b><br>${esc(st.cls)} сынып · ${esc(profNames.join(' + ')||'—')}</div>
+    <div style="text-align:right">Емтихан нәтижелері туралы ақпарат<br>Басылған күні: ${new Date().toLocaleDateString('ru-RU')}</div></div>
+    <div class="row-actions noprint"><button class="btn" id="btnPrint">🖨 Басып шығару / PDF</button></div>
+    <div class="kpis" style="margin-bottom:14px">${['БС','ПҚС'].map(t=>{ const l=lastOf(t); return `<div class="kpi"><div class="l">Соңғы ${t}</div><div class="v">${l?lvCell('total',l.r.total):'—'}</div><div class="d">${l?esc(l.e.label):'тапсырмаған'}</div></div>`; }).join('')}
+    <div class="kpi"><div class="l">Ең жоғары балл</div><div class="v">${best?best.r.total:'—'}</div><div class="d">${best?esc(best.e.label):''}</div></div>
+    <div class="kpi"><div class="l">Қатысқан емтихандар</div><div class="v">${present.length}<small> / ${rec.length}</small></div><div class="d">&nbsp;</div></div></div>`;
+  h+=`<div class="legend"><span><i style="background:var(--s1)"></i>БС</span><span><i style="background:var(--s2)"></i>ПҚС</span><span><i class="dash"></i>Шекті балл (${T.total})</span></div><div class="chart" id="stChart"></div>`;
+  h+=`<div class="scroll" style="margin-top:14px">${tableHtml(['Емтихан','ОС (10)','МС (10)','ҚТ (20)',...profNames.map(n=>`${n} (50)`),'Жалпы (140)','Шекті балл'],rec.map(({e,r})=>r.absent?[`<b>${e.label}</b>`,'<span class="note">қатыспаған</span>','','',...profNames.map(()=>''),'','']:
+     [`<b>${e.label}</b>`,lvCell('os',r.os),lvCell('ms',r.ms),lvCell('kt',r.kt),...profNames.map(n=>{const p=r.prof.find(p=>p.n===n); return p?lvCell('prof',p.v):'—';}),lvCell('total',r.total),fails(r).length?fails(r).map(f=>`<span class="chip bad">${esc(f)}</span>`).join(''):'<span class="chip ok">✓ өтті</span>']))}</div>
+    <p class="note" style="margin:6px 0 0">Түстер: <span class="lv lv0">жақсы</span> <span class="lv lv1">орташа</span> <span class="lv lv2">төмен</span></p>`;
+  // пәндер профилі соңғы емтихан бойынша
   const last=[...rec].reverse().find(x=>!x.r.absent);
   if(last){
     const r=last.r; const items=[['os',r.os,MAX.os],['ms',r.ms,MAX.ms],['kt',r.kt,MAX.kt]].filter(x=>x[1]!=null).map(([k,v,m])=>({label:SUBJ_SHORT[k],full:SUBJ_NAMES[k],value:v,max:m,text:`${v} / ${m}`,color:LV_COLORS[level(k,v)]}))
       .concat(r.prof.filter(p=>p.v!=null).map(p=>({label:p.n,value:p.v,max:MAX.prof,text:`${p.v} / ${MAX.prof}`,color:LV_COLORS[level('prof',p.v)]})));
-    h+=`<h3 style="font-size:14px;margin:18px 0 8px">–Я”Щ–љ–і–µ—А вАФ —Б–Њ“£“У—Л –µ–Љ—В–Є—Е–∞–љ (${esc(last.e.label)})</h3>${hbars(items)}`;
+    h+=`<h3 style="font-size:14px;margin:18px 0 8px">Пәндер — соңғы емтихан (${esc(last.e.label)})</h3>${hbars(items)}`;
   }
   $('#stBody').innerHTML=h;
   if(!$('#dlgStudent').open) $('#dlgStudent').showModal();
   $('#btnPrint').onclick=()=>{ document.body.classList.add('printing'); setTimeout(()=>{ window.print(); },50); };
   const cats=rec.map(x=>x.e.label);
-  barChart($('#stChart'),{cats,series:[{name:'–Ц–∞–ї–њ—Л –±–∞–ї–ї',color:'var(--s1)',values:rec.map(x=>x.r.absent?null:x.r.total)}],yMax:MAX.total,labels:true,vFmt:v=>String(v),ref:{v:T.total,label:`—И–µ–Ї—В—Ц –±–∞–ї–ї ${T.total}`},barColor:ci=>rec[ci].e.type==='–Я“Ъ–°'?'var(--s2)':'var(--s1)',h:240,tip:(ci,si,v)=>`${cats[ci]}\n–Ц–∞–ї–њ—Л: ${v}`});
+  barChart($('#stChart'),{cats,series:[{name:'Жалпы балл',color:'var(--s1)',values:rec.map(x=>x.r.absent?null:x.r.total)}],yMax:MAX.total,labels:true,vFmt:v=>String(v),ref:{v:T.total,label:`шекті балл ${T.total}`},barColor:ci=>rec[ci].e.type==='ПҚС'?'var(--s2)':'var(--s1)',h:240,tip:(ci,si,v)=>`${cats[ci]}\nЖалпы: ${v}`});
 }
 
-/* ================= –Ю“Ы—Г—И—Л–љ—Л —В–∞“£–і–∞—Г ================= */
+/* ================= Оқушыны таңдау ================= */
 function openPicker(){
-  if(!state.exams.length){ toast('–Р–ї–і—Л–Љ–µ–љ —Д–∞–є–ї –ґ“ѓ–Ї—В–µ“£—Ц–Ј'); return; }
+  if(!state.exams.length){ toast('Алдымен файл жүктеңіз'); return; }
   const grades=Object.keys(state.reg||{}).map(Number).sort();
   const pk=state.ui.pick||(state.ui.pick={grade:state.ui.grade,cls:'all',q:''});
   if(!grades.includes(pk.grade)) pk.grade=grades[grades.length-1];
   const cls=classesOf(pk.grade); if(pk.cls!=='all'&&!cls.includes(pk.cls)) pk.cls='all';
   $('#pickBody').innerHTML=`<div class="row-actions">
-      <div class="seg" id="pkGrade">${grades.map(g=>`<button data-v="${g}" class="${g===pk.grade?'on':''}">${g}-—Б—Л–љ—Л–њ</button>`).join('')}</div>
-      <select id="pkCls"><option value="all">–С–∞—А–ї—Л“Ы —Б—Л–љ—Л–њ—В–∞—А</option>${cls.map(c=>`<option ${c===pk.cls?'selected':''}>${c}</option>`).join('')}</select>
-      <input type="search" id="pkQ" placeholder="–Р—В—Л-–ґ”©–љ—Ц–љ –ґ–∞–Ј—Л“£—Л–ЈвА¶" value="${esc(pk.q)}" style="flex:1;min-width:220px">
+      <div class="seg" id="pkGrade">${grades.map(g=>`<button data-v="${g}" class="${g===pk.grade?'on':''}">${g}-сынып</button>`).join('')}</div>
+      <select id="pkCls"><option value="all">Барлық сыныптар</option>${cls.map(c=>`<option ${c===pk.cls?'selected':''}>${c}</option>`).join('')}</select>
+      <input type="search" id="pkQ" placeholder="Аты-жөнін жазыңыз…" value="${esc(pk.q)}" style="flex:1;min-width:220px">
     </div><div class="scroll" id="pkList" style="max-height:60vh"></div>`;
   const drawList=()=>{
     const ex=examsOf(state.ui.tab,pk.grade);
@@ -908,8 +908,8 @@ function openPicker(){
     if(q) list=list.filter(s=>s.name.toLowerCase().includes(q)||fold(s.name.toLowerCase()).includes(fq));
     list.sort((a,b)=>a.cls.localeCompare(b.cls,'kk')||a.name.localeCompare(b.name,'kk'));
     const last=s=>{ for(let i=ex.length-1;i>=0;i--){ const r=ex[i].rows.find(r=>r.sid===s.id&&!r.absent); if(r) return {e:ex[i],r}; } return null; };
-    $('#pkList').innerHTML=list.length?`<table><thead><tr><th>–Р—В—Л-–ґ”©–љ—Ц</th><th>–°—Л–љ—Л–њ</th><th>–°–Њ“£“У—Л –љ”Щ—В–Є–ґ–µ</th><th>–Ь”Щ—А—В–µ–±–µ</th></tr></thead><tbody>${list.map(s=>{ const l=last(s); const f=l?fails(l.r):[];
-      return `<tr class="click" data-sid="${esc(s.id)}"><td>${esc(s.name)}</td><td>${s.cls}</td><td>${l?`${esc(l.e.label)}: <b>${l.r.total}</b>`:'<span class="note">вАФ</span>'}</td><td>${!l?'':f.length?'<span class="chip bad">вЪ† “Ы–∞—Г—Ц–њ</span>':'<span class="chip ok">вЬУ ”©—В—В—Ц</span>'}</td></tr>`; }).join('')}</tbody></table>`:'<p class="note" style="padding:10px">–Ю“Ы—Г—И—Л —В–∞–±—Л–ї–Љ–∞–і—Л</p>';
+    $('#pkList').innerHTML=list.length?`<table><thead><tr><th>Аты-жөні</th><th>Сынып</th><th>Соңғы нәтиже</th><th>Мәртебе</th></tr></thead><tbody>${list.map(s=>{ const l=last(s); const f=l?fails(l.r):[];
+      return `<tr class="click" data-sid="${esc(s.id)}"><td>${esc(s.name)}</td><td>${s.cls}</td><td>${l?`${esc(l.e.label)}: <b>${l.r.total}</b>`:'<span class="note">—</span>'}</td><td>${!l?'':f.length?'<span class="chip bad">⚠ қауіп</span>':'<span class="chip ok">✓ өтті</span>'}</td></tr>`; }).join('')}</tbody></table>`:'<p class="note" style="padding:10px">Оқушы табылмады</p>';
     $('#pkList').querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>{ $('#dlgPick').close(); openStudent(pk.grade,tr.dataset.sid); });
   };
   $('#pickBody').querySelectorAll('#pkGrade button').forEach(b=>b.onclick=()=>{ pk.grade=+b.dataset.v; pk.cls='all'; openPicker(); });
@@ -920,16 +920,16 @@ function openPicker(){
   $('#pkQ').focus();
 }
 
-/* ================= –§–∞–є–ї–і–∞—А / –±–∞–њ—В–∞—Г–ї–∞—А ================= */
+/* ================= Файлдар / баптаулар ================= */
 function openFiles(){
   const list=[...state.exams].sort((a,b)=>a.grade-b.grade||a.type.localeCompare(b.type)||a.num-b.num);
-  $('#filesBody').innerHTML=`<p class="note">–С–∞“У–і–∞—А–ї–∞–Љ–∞ –µ–Љ—В–Є—Е–∞–љ —В“ѓ—А—Ц–љ, –љ”©–Љ—Ц—А—Ц–љ –ґ”Щ–љ–µ —Б—Л–љ—Л–±—Л–љ —Д–∞–є–ї –∞—В–∞—Г—Л–љ–∞–љ –∞–љ—Л“Ы—В–∞–є–і—Л. “Ъ–∞—В–µ –∞–љ—Л“Ы—В–∞–ї—Б–∞, –Њ—Б—Л –ґ–µ—А–і–µ–љ —В“ѓ–Ј–µ—В—Ц“£—Ц–Ј. –С—Ц—А–і–µ–є –µ–Љ—В–Є—Е–∞–љ–і—Л (–Љ—Л—Б–∞–ї—Л, 11-—Б—Л–љ—Л–њ –С–°-2) “Ы–∞–є—В–∞ –ґ“ѓ–Ї—В–µ—Б–µ“£—Ц–Ј, –µ—Б–Ї—Ц—Б—Ц –∞—Г—Л—Б—В—Л—А—Л–ї–∞–і—Л.</p>
-  <div class="scroll">${list.length?`<table class="files"><thead><tr><th>–§–∞–є–ї</th><th>–Ґ“ѓ—А—Ц</th><th>–°—Л–љ—Л–њ</th><th>–Э”©–Љ—Ц—А—Ц</th><th>–Р—В–∞—Г—Л</th><th class="n">–Ю“Ы—Г—И—Л</th><th></th></tr></thead><tbody>${list.map(e=>`<tr data-id="${esc(e.id)}"><td>${esc(e.file)}</td>
-    <td><select data-f="type"><option ${e.type==='–С–°'?'selected':''}>–С–°</option><option ${e.type==='–Я“Ъ–°'?'selected':''}>–Я“Ъ–°</option></select></td>
+  $('#filesBody').innerHTML=`<p class="note">Бағдарлама емтихан түрін, нөмірін және сыныбын файл атауынан анықтайды. Қате анықталса, осы жерден түзетіңіз. Бірдей емтиханды (мысалы, 11-сынып БС-2) қайта жүктесеңіз, ескісі ауыстырылады.</p>
+  <div class="scroll">${list.length?`<table class="files"><thead><tr><th>Файл</th><th>Түрі</th><th>Сынып</th><th>Нөмірі</th><th>Атауы</th><th class="n">Оқушы</th><th></th></tr></thead><tbody>${list.map(e=>`<tr data-id="${esc(e.id)}"><td>${esc(e.file)}</td>
+    <td><select data-f="type"><option ${e.type==='БС'?'selected':''}>БС</option><option ${e.type==='ПҚС'?'selected':''}>ПҚС</option></select></td>
     <td><input type="number" data-f="grade" value="${e.grade}" min="5" max="12" style="width:64px"></td>
-    <td><input type="number" data-f="num" value="${e.num}" min="0" max="20" style="width:64px" title="–С–° “ѓ—И—Ц–љ 0 = –Ф–Р–°"></td>
-    <td><b>${esc(e.label)}</b></td><td class="n">${e.rows.length}</td><td><button data-del>–Ц–Њ—О</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="padding:10px">–§–∞–є–ї –ґ–Њ“Ы</p>'}</div>
-  <div class="row-actions" style="margin-top:14px"><button class="btn primary" id="fAdd">пЉЛ –Ґ–∞“У—Л –ґ“ѓ–Ї—В–µ—Г</button><button class="btn" id="fClear">–С–∞—А–ї—Л“Ы –і–µ—А–µ–Ї—В–µ—А–і—Ц ”©—И—Ц—А—Г</button></div>`;
+    <td><input type="number" data-f="num" value="${e.num}" min="0" max="20" style="width:64px" title="БС үшін 0 = ДАС"></td>
+    <td><b>${esc(e.label)}</b></td><td class="n">${e.rows.length}</td><td><button data-del>Жою</button></td></tr>`).join('')}</tbody></table>`:'<p class="note" style="padding:10px">Файл жоқ</p>'}</div>
+  <div class="row-actions" style="margin-top:14px"><button class="btn primary" id="fAdd">＋ Тағы жүктеу</button><button class="btn" id="fClear">Барлық деректерді өшіру</button></div>`;
   $('#filesBody').querySelectorAll('tr[data-id]').forEach(tr=>{
     const e=state.exams.find(x=>x.id===tr.dataset.id);
     tr.querySelectorAll('[data-f]').forEach(inp=>inp.onchange=()=>{
@@ -937,37 +937,37 @@ function openFiles(){
       const nid=examId(e); state.exams=state.exams.filter(x=>x===e||x.id!==nid);
       e.id=nid; e.label=examLabel(e); save(); buildRegistry(); render(); openFiles();
     });
-    tr.querySelector('[data-del]').onclick=()=>{ if(!confirm(`¬Ђ${e.file}¬ї —Д–∞–є–ї—Л–љ –ґ–Њ—О –Ї–µ—А–µ–Ї –њ–µ?`)) return; state.exams=state.exams.filter(x=>x!==e); save(); buildRegistry(); render(); openFiles(); };
+    tr.querySelector('[data-del]').onclick=()=>{ if(!confirm(`«${e.file}» файлын жою керек пе?`)) return; state.exams=state.exams.filter(x=>x!==e); save(); buildRegistry(); render(); openFiles(); };
   });
   $('#fAdd').onclick=()=>$('#fileInput').click();
-  $('#fClear').onclick=()=>{ if(!confirm('–С–∞—А–ї—Л“Ы –ґ“ѓ–Ї—В–µ–ї–≥–µ–љ –і–µ—А–µ–Ї—В–µ—А–і—Ц ”©—И—Ц—А—Г –Ї–µ—А–µ–Ї –њ–µ? (Excel —Д–∞–є–ї–і–∞—А—Л“£—Л–Ј ”©–Ј–≥–µ—А–Љ–µ–є–і—Ц)')) return; state.exams=[]; save(); buildRegistry(); $('#dlgFiles').close(); render(); };
+  $('#fClear').onclick=()=>{ if(!confirm('Барлық жүктелген деректерді өшіру керек пе? (Excel файлдарыңыз өзгермейді)')) return; state.exams=[]; save(); buildRegistry(); $('#dlgFiles').close(); render(); };
   if(!$('#dlgFiles').open) $('#dlgFiles').showModal();
 }
 function openSettings(){
   const T=state.th;
   const f=(k,l)=>`<label class="f" style="display:flex;justify-content:space-between;margin:8px 0"><span>${l}</span><input type="number" min="0" data-k="${k}" value="${T[k]}" style="width:90px"></label>`;
-  const L=state.lv, KN=[['os','–Ю“Ы—Г —Б–∞—Г–∞—В—В—Л–ї—Л“У—Л (10)'],['ms','–Ь–∞—В–µ–Љ–∞—В–Є–Ї–∞–ї—Л“Ы —Б–∞—Г–∞—В—В—Л–ї—Л“Ы (10)'],['kt','“Ъ–∞–Ј–∞“Ы—Б—В–∞–љ —В–∞—А–Є—Е—Л (20)'],['prof','”Ш—А –±–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ (50)'],['total','–Ц–∞–ї–њ—Л –±–∞–ї–ї (140)']];
+  const L=state.lv, KN=[['os','Оқу сауаттылығы (10)'],['ms','Математикалық сауаттылық (10)'],['kt','Қазақстан тарихы (20)'],['prof','Әр бейіндік пән (50)'],['total','Жалпы балл (140)']];
   const ni=(attr,v)=>`<input type="number" min="0" ${attr} value="${v}" style="width:76px">`;
-  $('#setBody').innerHTML=`<h3 style="margin:0 0 4px;font-size:15px">1. –®–µ–Ї—В—Ц –±–∞–ї–і–∞—А</h3><p class="note">–Ю“Ы—Г—И—Л –Њ—Б—Л —И–µ–Ї—В–µ—А–і—Ц“£ –Ї–µ–Љ –і–µ–≥–µ–љ–і–µ –±—Ц—А–µ—Г—Ц–љ–µ–љ ”©—В–њ–µ—Б–µ, ¬Ђ“Ы–∞—Г—Ц–њ —В–Њ–±—Л–љ–∞¬ї –ґ–∞—В–∞–і—Л.</p><div style="max-width:420px">
-    ${f('total','–Ц–∞–ї–њ—Л –±–∞–ї–ї (140-—В–∞–љ)')}${f('os','–Ю“Ы—Г —Б–∞—Г–∞—В—В—Л–ї—Л“У—Л (10-–љ–∞–љ)')}${f('ms','–Ь–∞—В–µ–Љ–∞—В–Є–Ї–∞–ї—Л“Ы —Б–∞—Г–∞—В—В—Л–ї—Л“Ы (10-–љ–∞–љ)')}${f('kt','“Ъ–∞–Ј–∞“Ы—Б—В–∞–љ —В–∞—А–Є—Е—Л (20-–і–∞–љ)')}${f('prof','”Ш—А –±–µ–є—Ц–љ–і—Ц–Ї –њ”Щ–љ (50-–і–µ–љ)')}</div>
-    <h3 style="margin:22px 0 4px;font-size:15px">2. –Ф–µ“£–≥–µ–є–ї–µ—А</h3><p class="note">–С–∞–ї–ї ¬Ђ–Ц–∞“Ы—Б—Л¬ї –±–∞“У–∞–љ—Л–љ–і–∞“У—Л —Б–∞–љ–љ–∞–љ –±–∞—Б—В–∞–њ вАФ –ґ–∞“Ы—Б—Л, ¬Ђ–Ю—А—В–∞—И–∞¬ї –±–∞“У–∞–љ—Л–љ–і–∞“У—Л —Б–∞–љ–љ–∞–љ –±–∞—Б—В–∞–њ вАФ –Њ—А—В–∞—И–∞, –Њ–і–∞–љ —В”©–Љ–µ–љ вАФ —В”©–Љ–µ–љ.</p>
-    <table style="max-width:520px"><thead><tr><th>–Я”Щ–љ</th><th><span class="lv lv0">–Ц–∞“Ы—Б—Л</span> вЙ•</th><th><span class="lv lv1">–Ю—А—В–∞—И–∞</span> вЙ•</th></tr></thead><tbody>${KN.map(([k,l])=>`<tr><td>${l}</td><td>${ni(`data-lv="${k}" data-i="0"`,L[k][0])}</td><td>${ni(`data-lv="${k}" data-i="1"`,L[k][1])}</td></tr>`).join('')}</tbody></table>
-    <h3 style="margin:22px 0 4px;font-size:15px">3. –Ъ–µ–ї–µ—Б—Ц –µ–Љ—В–Є—Е–∞–љ“У–∞ –Љ–∞“Ы—Б–∞—В</h3><p class="note">–Ь–∞“Ы—Б–∞—В = –∞–ї–і—Л“£“У—Л –±–∞–ї–ї + –Њ—Б—Л —Б–∞–љ (¬Ђ–Я”Щ–љ –±–Њ–є—Л–љ—И–∞ —В–∞–ї–і–∞—Г¬ї –±”©–ї—Ц–Љ—Ц–љ–і–µ).</p>
+  $('#setBody').innerHTML=`<h3 style="margin:0 0 4px;font-size:15px">1. Шекті балдар</h3><p class="note">Оқушы осы шектердің кем дегенде біреуінен өтпесе, «қауіп тобына» жатады.</p><div style="max-width:420px">
+    ${f('total','Жалпы балл (140-тан)')}${f('os','Оқу сауаттылығы (10-нан)')}${f('ms','Математикалық сауаттылық (10-нан)')}${f('kt','Қазақстан тарихы (20-дан)')}${f('prof','Әр бейіндік пән (50-ден)')}</div>
+    <h3 style="margin:22px 0 4px;font-size:15px">2. Деңгейлер</h3><p class="note">Балл «Жақсы» бағанындағы саннан бастап — жақсы, «Орташа» бағанындағы саннан бастап — орташа, одан төмен — төмен.</p>
+    <table style="max-width:520px"><thead><tr><th>Пән</th><th><span class="lv lv0">Жақсы</span> ≥</th><th><span class="lv lv1">Орташа</span> ≥</th></tr></thead><tbody>${KN.map(([k,l])=>`<tr><td>${l}</td><td>${ni(`data-lv="${k}" data-i="0"`,L[k][0])}</td><td>${ni(`data-lv="${k}" data-i="1"`,L[k][1])}</td></tr>`).join('')}</tbody></table>
+    <h3 style="margin:22px 0 4px;font-size:15px">3. Келесі емтиханға мақсат</h3><p class="note">Мақсат = алдыңғы балл + осы сан («Пән бойынша талдау» бөлімінде).</p>
     <table style="max-width:520px"><tbody>${KN.filter(([k])=>k!=='total').map(([k,l])=>`<tr><td>${l}</td><td>+ ${ni(`data-goal="${k}"`,L.goal[k])}</td></tr>`).join('')}</tbody></table>
-    <div class="row-actions" style="margin-top:16px"><button class="btn primary" id="sSave">–°–∞“Ы—В–∞—Г</button><button class="btn" id="sReset">”Ш–і–µ–њ–Ї—Ц –Љ”Щ–љ–і–µ—А</button><span class="down" id="sErr"></span></div>`;
+    <div class="row-actions" style="margin-top:16px"><button class="btn primary" id="sSave">Сақтау</button><button class="btn" id="sReset">Әдепкі мәндер</button><span class="down" id="sErr"></span></div>`;
   $('#sSave').onclick=()=>{
     const nl=mergeLv(JSON.parse(JSON.stringify(state.lv)));
     $('#setBody').querySelectorAll('[data-lv]').forEach(i=>nl[i.dataset.lv][+i.dataset.i]=+i.value||0);
     $('#setBody').querySelectorAll('[data-goal]').forEach(i=>nl.goal[i.dataset.goal]=+i.value||0);
-    const bad=KN.find(([k])=>nl[k][1]>=nl[k][0]); if(bad){ $('#sErr').textContent=`${bad[1]}: ¬Ђ–Ц–∞“Ы—Б—Л¬ї —И–µ–≥—Ц ¬Ђ–Ю—А—В–∞—И–∞¬ї —И–µ–≥—Ц–љ–µ–љ “ѓ–ї–Ї–µ–љ –±–Њ–ї—Г—Л –Ї–µ—А–µ–Ї`; return; }
+    const bad=KN.find(([k])=>nl[k][1]>=nl[k][0]); if(bad){ $('#sErr').textContent=`${bad[1]}: «Жақсы» шегі «Орташа» шегінен үлкен болуы керек`; return; }
     $('#setBody').querySelectorAll('[data-k]').forEach(i=>state.th[i.dataset.k]=+i.value||0);
-    state.lv=nl; save(); $('#dlgSettings').close(); render(); toast('–С–∞–њ—В–∞—Г–ї–∞—А —Б–∞“Ы—В–∞–ї–і—Л');
+    state.lv=nl; save(); $('#dlgSettings').close(); render(); toast('Баптаулар сақталды');
   };
   $('#sReset').onclick=()=>{ state.th={...DEFAULT_TH}; state.lv=mergeLv(); save(); openSettings(); render(); };
   if(!$('#dlgSettings').open) $('#dlgSettings').showModal();
 }
 
-/* ================= –Ю“Ы–Є“У–∞–ї–∞—А ================= */
+/* ================= Оқиғалар ================= */
 function bindPage(){
   const s=$('#search'); if(s){ s.oninput=()=>{state.ui.search=s.value; renderStudentTable();}; renderStudentTable(); }
   const ts=$('#tSubj'); if(ts){ ts.onchange=()=>{state.ui.subj=ts.value; drawTeach();}; $('#tSort').onchange=e=>{state.ui.subjSort=e.target.value; drawTeach();}; drawTeach(); }
@@ -997,7 +997,7 @@ document.addEventListener('mousemove',e=>{
 addEventListener('afterprint',()=>document.body.classList.remove('printing'));
 let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(drawCharts,150); });
 
-/* ================= –Ц–∞—А–Є—П–ї–∞—Г –ґ”Щ–љ–µ “Ы“±–њ–Є—П —Б”©–Ј ================= */
+/* ================= Жариялау және құпия сөз ================= */
 const ADMIN = location.protocol==='file:' || new URLSearchParams(location.search).has('admin');
 var TEACHER = false;
 const PW_KEY='emtihan-taldau-pw';
@@ -1031,54 +1031,54 @@ function applyData(data){
 }
 function setModeInfo(){
   const d=state.pubDate?new Date(state.pubDate).toLocaleDateString('ru-RU'):null;
-  $('#modeInfo').innerHTML = TEACHER ? (d?`–Ц–∞“£–∞—А—В—Л–ї“У–∞–љ: ${d}`:'') : (ADMIN&&location.protocol!=='file:'?'<span class="chip">”Ш–Ї—Ц–Љ—И—Ц —А–µ–ґ–Є–Љ—Ц</span>':'');
+  $('#modeInfo').innerHTML = TEACHER ? (d?`Жаңартылған: ${d}`:'') : (ADMIN&&location.protocol!=='file:'?'<span class="chip">Әкімші режимі</span>':'');
 }
 function showLock(pub,forAdmin){
   charts.length=0; $('#filters').innerHTML=''; $('#mainTabs').innerHTML=''; document.body.classList.add('locked');
-  $('#app').innerHTML=`<div class="card lock"><h2>рЯФТ –Х–Љ—В–Є—Е–∞–љ –љ”Щ—В–Є–ґ–µ–ї–µ—А—Ц–љ—Ц“£ —В–∞–ї–і–∞—Г—Л</h2>
-    <p class="note">${forAdmin?'–°–∞–є—В—В–∞ –ґ–∞—А–Є—П–ї–∞–љ“У–∞–љ –і–µ—А–µ–Ї—В–µ—А –±–∞—А. –Ю–ї–∞—А–і—Л –ґ–∞–ї“У–∞—Б—В—Л—А—Г “ѓ—И—Ц–љ “Ы“±–њ–Є—П —Б”©–Ј–і—Ц –µ–љ–≥—Ц–Ј—Ц“£—Ц–Ј –љ–µ–Љ–µ—Б–µ –±–Њ—Б –±–∞—Б—В–∞“£—Л–Ј.':'–Э”Щ—В–Є–ґ–µ–ї–µ—А–і—Ц –Ї”©—А—Г “ѓ—И—Ц–љ –Љ–µ–Ї—В–µ–њ ”Щ–Ї—Ц–Љ—И—Ц–ї—Ц–≥—Ц –±–µ—А–≥–µ–љ “Ы“±–њ–Є—П —Б”©–Ј–і—Ц –µ–љ–≥—Ц–Ј—Ц“£—Ц–Ј.'}</p>
-    <form id="lockForm"><input type="password" id="pw" placeholder="“Ъ“±–њ–Є—П —Б”©–Ј" autocomplete="current-password" autofocus>
-    <label class="f"><input type="checkbox" id="remember"> –Ю—Б—Л “Ы“±—А—Л–ї“У—Л–і–∞ –µ—Б—В–µ —Б–∞“Ы—В–∞—Г</label>
-    <button class="btn primary" type="submit">–Ъ—Ц—А—Г</button></form>
+  $('#app').innerHTML=`<div class="card lock"><h2>🔒 Емтихан нәтижелерінің талдауы</h2>
+    <p class="note">${forAdmin?'Сайтта жарияланған деректер бар. Оларды жалғастыру үшін құпия сөзді енгізіңіз немесе бос бастаңыз.':'Нәтижелерді көру үшін мектеп әкімшілігі берген құпия сөзді енгізіңіз.'}</p>
+    <form id="lockForm"><input type="password" id="pw" placeholder="Құпия сөз" autocomplete="current-password" autofocus>
+    <label class="f"><input type="checkbox" id="remember"> Осы құрылғыда есте сақтау</label>
+    <button class="btn primary" type="submit">Кіру</button></form>
     <p class="down" id="lockErr" style="min-height:1.4em;margin:8px 0 0"></p>
-    ${forAdmin?'<button class="btn" id="lockSkip" style="width:100%">–С–Њ—Б –±–∞—Б—В–∞—Г (—Д–∞–є–ї–і–∞—А–і—Л ”©–Ј—Ц–Љ –ґ“ѓ–Ї—В–µ–є–Љ—Ц–љ)</button>':''}</div>`;
+    ${forAdmin?'<button class="btn" id="lockSkip" style="width:100%">Бос бастау (файлдарды өзім жүктеймін)</button>':''}</div>`;
   $('#lockForm').onsubmit=async e=>{
     e.preventDefault(); const pw=$('#pw').value; if(!pw) return;
-    $('#lockErr').textContent='–Ґ–µ–Ї—Б–µ—А—Ц–ї—Г–і–µвА¶';
+    $('#lockErr').textContent='Тексерілуде…';
     try{
       const data=await decryptData(pub,pw); applyData(data);
       if(!forAdmin){ ($('#remember').checked?localStorage:sessionStorage).setItem(PW_KEY,pw); }
       else save();
       setModeInfo(); render();
-    }catch(err){ $('#lockErr').textContent='“Ъ“±–њ–Є—П —Б”©–Ј “Ы–∞—В–µ. “Ъ–∞–є—В–∞ –Ї”©—А—Ц“£—Ц–Ј.'; }
+    }catch(err){ $('#lockErr').textContent='Құпия сөз қате. Қайта көріңіз.'; }
   };
   const sk=$('#lockSkip'); if(sk) sk.onclick=()=>render();
 }
 function openPublish(){
-  if(!state.exams.length){ toast('–Р–ї–і—Л–Љ–µ–љ —Д–∞–є–ї –ґ“ѓ–Ї—В–µ“£—Ц–Ј'); return; }
+  if(!state.exams.length){ toast('Алдымен файл жүктеңіз'); return; }
   const list=[...state.exams].sort((a,b)=>a.grade-b.grade||a.type.localeCompare(b.type)||a.num-b.num);
-  $('#pubBody').innerHTML=`<p>–Ь“±“У–∞–ї—Ц–Љ–і–µ—А —Б—Ц–ї—В–µ–Љ–µ –∞—А“Ы—Л–ї—Л <b>—В–µ–Ї —В–∞–ї–і–∞—Г–і—Л</b> –Ї”©—А–µ–і—Ц: —Д–∞–є–ї –ґ“ѓ–Ї—В–µ–є –∞–ї–Љ–∞–є–і—Л, –µ—И—В–µ“£–µ ”©–Ј–≥–µ—А—В–µ –∞–ї–Љ–∞–є–і—Л. –Ф–µ—А–µ–Ї—В–µ—А “Ы“±–њ–Є—П —Б”©–Ј–±–µ–љ —И–Є—Д—А–ї–∞–љ–∞–і—Л, “Ы“±–њ–Є—П —Б”©–Ј—Б—Ц–Ј –Њ–ї–∞—А–і—Л –µ—И–Ї—Ц–Љ –Њ“Ы–Є –∞–ї–Љ–∞–є–і—Л.</p>
-    <p class="note">–Ц–∞—А–Є—П–ї–∞–љ–∞—В—Л–љ –µ–Љ—В–Є—Е–∞–љ–і–∞—А (${list.length}): ${list.map(e=>`${e.grade}-—Б—Л–љ—Л–њ ${esc(e.label)}`).join(', ')}</p>
+  $('#pubBody').innerHTML=`<p>Мұғалімдер сілтеме арқылы <b>тек талдауды</b> көреді: файл жүктей алмайды, ештеңе өзгерте алмайды. Деректер құпия сөзбен шифрланады, құпия сөзсіз оларды ешкім оқи алмайды.</p>
+    <p class="note">Жарияланатын емтихандар (${list.length}): ${list.map(e=>`${e.grade}-сынып ${esc(e.label)}`).join(', ')}</p>
     <div style="max-width:420px">
-      <label class="f" style="display:block;margin:10px 0 4px">–Ь“±“У–∞–ї—Ц–Љ–і–µ—А–≥–µ –∞—А–љ–∞–ї“У–∞–љ “Ы“±–њ–Є—П —Б”©–Ј (–Ї–µ–Љ—Ц–љ–і–µ 6 —В–∞“£–±–∞)</label><input type="password" id="pp1" style="width:100%" autocomplete="new-password">
-      <label class="f" style="display:block;margin:10px 0 4px">“Ъ“±–њ–Є—П —Б”©–Ј–і—Ц “Ы–∞–є—В–∞–ї–∞“£—Л–Ј</label><input type="password" id="pp2" style="width:100%" autocomplete="new-password">
+      <label class="f" style="display:block;margin:10px 0 4px">Мұғалімдерге арналған құпия сөз (кемінде 6 таңба)</label><input type="password" id="pp1" style="width:100%" autocomplete="new-password">
+      <label class="f" style="display:block;margin:10px 0 4px">Құпия сөзді қайталаңыз</label><input type="password" id="pp2" style="width:100%" autocomplete="new-password">
     </div>
-    <div class="row-actions" style="margin-top:14px"><button class="btn primary" id="ppGo">data.json —Д–∞–є–ї—Л–љ –ґ–∞—Б–∞—Г</button><span class="down" id="ppErr"></span></div>
+    <div class="row-actions" style="margin-top:14px"><button class="btn primary" id="ppGo">data.json файлын жасау</button><span class="down" id="ppErr"></span></div>
     <div id="ppDone"></div>`;
   $('#ppGo').onclick=async()=>{
     const p1=$('#pp1').value, p2=$('#pp2').value;
-    if(p1.length<6){ $('#ppErr').textContent='“Ъ“±–њ–Є—П —Б”©–Ј –Ї–µ–Љ—Ц–љ–і–µ 6 —В–∞“£–±–∞ –±–Њ–ї—Б—Л–љ'; return; }
-    if(p1!==p2){ $('#ppErr').textContent='“Ъ“±–њ–Є—П —Б”©–Ј–і–µ—А —Б”Щ–є–Ї–µ—Б –µ–Љ–µ—Б'; return; }
+    if(p1.length<6){ $('#ppErr').textContent='Құпия сөз кемінде 6 таңба болсын'; return; }
+    if(p1!==p2){ $('#ppErr').textContent='Құпия сөздер сәйкес емес'; return; }
     $('#ppErr').textContent='';
     const payload={date:new Date().toISOString(),th:state.th,lv:state.lv,exams:state.exams.map(e=>({file:e.file,type:e.type,grade:e.grade,num:e.num,rows:e.rows.map(({sid,...r})=>r)}))};
     const enc=await encryptData(payload,p1);
     const blob=new Blob([JSON.stringify(enc)],{type:'application/json'});
     const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data.json'; document.body.appendChild(a); a.click(); a.remove();
-    $('#ppDone').innerHTML=`<div class="card" style="margin-top:14px;background:var(--surface-2)"><h2>вЬУ data.json –ґ“ѓ–Ї—В–µ–њ –∞–ї—Л–љ–і—Л</h2>
-      <ol class="steps"><li><b>–Ц“ѓ–Ї—В–µ—Г–ї–µ—А</b> (–Ч–∞–≥—А—Г–Ј–Ї–Є) “Ы–∞–ї—В–∞—Б—Л–љ–∞–љ <b>data.json</b> —Д–∞–є–ї—Л–љ —В–∞–±—Л“£—Л–Ј.</li>
-      <li>GitHub-—В–∞ —А–µ–њ–Њ–Ј–Є—В–Њ—А–Є–є–≥–µ ”©—В—Ц–њ, <b>Add file вЖТ Upload files</b> –∞—А“Ы—Л–ї—Л data.json —Д–∞–є–ї—Л–љ –ґ“ѓ–Ї—В–µ“£—Ц–Ј –і–µ, <b>Commit changes</b> –±–∞—Б—Л“£—Л–Ј. –Х—Б–Ї—Ц data.json –∞–≤—В–Њ–Љ–∞—В—В—Л —В“ѓ—А–і–µ –∞—Г—Л—Б—В—Л—А—Л–ї–∞–і—Л.</li>
-      <li>1вАУ2 –Љ–Є–љ—Г—В—В–∞–љ –Ї–µ–є—Ц–љ –Љ“±“У–∞–ї—Ц–Љ–і–µ—А —Б—Ц–ї—В–µ–Љ–µ–љ—Ц –∞—И—Л–њ, “Ы“±–њ–Є—П —Б”©–Ј–±–µ–љ –Ї—Ц—А–µ–і—Ц.</li></ol>
-      <p class="note">“Ъ“±–њ–Є—П —Б”©–Ј–і—Ц –Љ“±“У–∞–ї—Ц–Љ–і–µ—А–≥–µ –ґ–µ–Ї–µ –ґ—Ц–±–µ—А—Ц“£—Ц–Ј. “Ъ“±–њ–Є—П —Б”©–Ј–і—Ц ”©–Ј–≥–µ—А—В—Б–µ“£—Ц–Ј, –Љ“±“У–∞–ї—Ц–Љ–і–µ—А–≥–µ –ґ–∞“£–∞—Б—Л–љ –±–µ—А—Г –Ї–µ—А–µ–Ї.</p></div>`;
+    $('#ppDone').innerHTML=`<div class="card" style="margin-top:14px;background:var(--surface-2)"><h2>✓ data.json жүктеп алынды</h2>
+      <ol class="steps"><li><b>Жүктеулер</b> (Загрузки) қалтасынан <b>data.json</b> файлын табыңыз.</li>
+      <li>GitHub-та репозиторийге өтіп, <b>Add file → Upload files</b> арқылы data.json файлын жүктеңіз де, <b>Commit changes</b> басыңыз. Ескі data.json автоматты түрде ауыстырылады.</li>
+      <li>1–2 минуттан кейін мұғалімдер сілтемені ашып, құпия сөзбен кіреді.</li></ol>
+      <p class="note">Құпия сөзді мұғалімдерге жеке жіберіңіз. Құпия сөзді өзгертсеңіз, мұғалімдерге жаңасын беру керек.</p></div>`;
   };
   if(!$('#dlgPublish').open) $('#dlgPublish').showModal();
 }
@@ -1093,9 +1093,9 @@ $('#btnLogout').onclick=()=>{ localStorage.removeItem(PW_KEY); sessionStorage.re
     render(); return;
   }
   TEACHER=true; document.body.classList.add('teacher');
-  $('#app').innerHTML='<p class="note" style="text-align:center;margin-top:60px">–Ц“ѓ–Ї—В–µ–ї—Г–і–µвА¶</p>';
+  $('#app').innerHTML='<p class="note" style="text-align:center;margin-top:60px">Жүктелуде…</p>';
   const pub=await fetchPub();
-  if(!pub){ $('#app').innerHTML='<div class="card lock"><h2>–Ф–µ—А–µ–Ї—В–µ—А ”Щ–ї—Ц –ґ–∞—А–Є—П–ї–∞–љ–±–∞“У–∞–љ</h2><p class="note">–Ь–µ–Ї—В–µ–њ ”Щ–Ї—Ц–Љ—И—Ц–ї—Ц–≥—Ц –љ”Щ—В–Є–ґ–µ–ї–µ—А–і—Ц –ґ–∞—А–Є—П–ї–∞“У–∞–љ–љ–∞–љ –Ї–µ–є—Ц–љ –Њ—Б—Л –±–µ—В—В–µ —В–∞–ї–і–∞—Г –њ–∞–є–і–∞ –±–Њ–ї–∞–і—Л.</p></div>'; return; }
+  if(!pub){ $('#app').innerHTML='<div class="card lock"><h2>Деректер әлі жарияланбаған</h2><p class="note">Мектеп әкімшілігі нәтижелерді жариялағаннан кейін осы бетте талдау пайда болады.</p></div>'; return; }
   const saved=localStorage.getItem(PW_KEY)||sessionStorage.getItem(PW_KEY);
   if(saved){ try{ applyData(await decryptData(pub,saved)); setModeInfo(); render(); return; }catch(e){ localStorage.removeItem(PW_KEY); sessionStorage.removeItem(PW_KEY); } }
   showLock(pub,false);
