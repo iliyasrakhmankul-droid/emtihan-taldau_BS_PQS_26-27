@@ -195,7 +195,7 @@ let state = {
   exams: [],               // {id,file,type,grade,num,label,rows:[]}
   th: {...DEFAULT_TH},
   lv: mergeLv(),
-  ui: {tab:'БС', view:'exam', grade:null, examId:null, cls:'all', search:'', sort:{k:'total',dir:-1}, cmpA:null, cmpB:null, subj:null, subjSort:'cls', pvQ:''}
+  ui: {tab:'БС', view:'all', pvFull:false, grade:null, examId:null, cls:'all', search:'', sort:{k:'total',dir:-1}, cmpA:null, cmpB:null, subj:null, subjSort:'cls', pvQ:''}
 };
 
 /* ================= Көмекші ================= */
@@ -522,16 +522,21 @@ function renderFilters(){
   const u=state.ui;
   const TYPES=[['БС','БС — сынақ ҰБТ','ДАС, БС-1, БС-2 …'],['ПҚС','ПҚС','Өтілген тақырыптар бойынша емтихан']];
   mt.innerHTML=TYPES.map(([k,l,d])=>{ const n=state.exams.filter(e=>e.type===k).length; return `<button data-v="${k}" class="mtab ${u.tab===k?'on':''}"><b>${l}</b><span>${d} · ${n?`${n} файл`:'файл жоқ'}</span></button>`; }).join('');
-  mt.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(u.tab===b.dataset.v) return; u.tab=b.dataset.v; u.examId=null; u.cmpA=u.cmpB=null; render(); });
+  mt.querySelectorAll('button').forEach(b=>b.onclick=()=>{ if(u.tab===b.dataset.v) return; u.tab=b.dataset.v; u.view='all'; u.cmpA=u.cmpB=null; render(); });
   const grades=[...new Set(state.exams.map(e=>e.grade))].sort();
   if(!grades.includes(u.grade)) u.grade=grades[grades.length-1];
   const list=examsOf(u.tab,u.grade);
-  u.examId=list.length?list[list.length-1].id:null;
+  if(!['all','cmp','teach'].includes(u.view)&&!list.some(e=>e.id===u.view)) u.view='all';
+  if(u.view==='cmp'&&list.length<2) u.view='all';
+  u.examId=list.some(e=>e.id===u.view)?u.view:null;
   const cls=classesOf(u.grade); if(u.cls!=='all'&&!cls.includes(u.cls)) u.cls='all';
+  const views=list.length?[['all','📋 Жалпы тізім'],...list.map(e=>[e.id,e.label]),...(list.length>1?[['cmp','⇄ Салыстыру']]:[]),['teach','Пән бойынша']]:[];
   f.innerHTML=`
     <div class="seg" id="segGrade">${grades.map(g=>`<button data-v="${g}" class="${u.grade===g?'on':''}">${g}-сынып</button>`).join('')}</div>
-    <label class="f">Сынып <select id="selCls"><option value="all">Барлық сыныптар</option>${cls.map(c=>`<option ${c===u.cls?'selected':''}>${c}</option>`).join('')}</select></label>`;
-  f.querySelectorAll('#segGrade button').forEach(b=>b.onclick=()=>{u.grade=+b.dataset.v; u.examId=null; u.cls='all'; u.cmpA=u.cmpB=null; render();});
+    <label class="f">Сынып <select id="selCls"><option value="all">Барлық сыныптар</option>${cls.map(c=>`<option ${c===u.cls?'selected':''}>${c}</option>`).join('')}</select></label>
+    ${views.length?`<div class="seg viewseg" id="segView">${views.map(([k,l])=>`<button data-v="${esc(k)}" class="${u.view===k?'on':''}">${esc(l)}</button>`).join('')}</div>`:''}`;
+  f.querySelectorAll('#segGrade button').forEach(b=>b.onclick=()=>{u.grade=+b.dataset.v; u.view='all'; u.cls='all'; u.cmpA=u.cmpB=null; render();});
+  f.querySelectorAll('#segView button').forEach(b=>b.onclick=()=>{ u.view=b.dataset.v; render(); scrollTo(0,0); });
   $('#selCls').onchange=e=>{u.cls=e.target.value; render();};
 }
 
@@ -541,7 +546,9 @@ function render(){
   renderFilters();
   const app=$('#app');
   if(!state.exams.length){ app.innerHTML=emptyHtml(); bindDrop($('#drop')); return; }
-  app.innerHTML=renderExam()+renderCompare()+renderTeach()+renderPivot();
+  const v=state.ui.view;
+  if(!examsOf(state.ui.tab,state.ui.grade).length) app.innerHTML=renderExam();
+  else app.innerHTML = v==='all'?renderPivot() : v==='cmp'?renderCompare() : v==='teach'?renderTeach() : renderExam();
   bindPage();
   drawCharts();
 }
@@ -569,53 +576,22 @@ function renderExam(){
   const clsLbl=u.cls==='all'?`${u.grade}-сыныптар`:u.cls;
   let h='';
   // KPI
-  h+=`<h2 class="bigsec" style="margin-top:0">Соңғы емтихан: ${esc(ex.label)} <small>${esc(clsLbl)} · жүктелген ${u.tab} емтихандары: ${list.map(e=>esc(e.label)).join(", ")}</small></h2>
-  <nav class="secnav">${[['kpi','Көрсеткіштер'],['report','Мектеп есебі'],['dyn','Динамика'],['cls','Сыныптар'],['subj','Пәндер'],['lv','Деңгейлер'],['dist','Таралу'],['st','Оқушылар'],['cmp','Салыстыру'],['teach','Пән мұғалімдеріне'],['pivot','Жалпы кесте']].map(([k,l])=>`<a href="#sec-${k}">${l}</a>`).join('')}</nav>
-  <div class="secttl" id="sec-kpi">Негізгі көрсеткіштер</div><div class="kpis">
+  h+=`<h2 class="bigsec" style="margin-top:0">${esc(ex.label)} нәтижелері <small>${esc(clsLbl)}</small></h2>
+  <div class="kpis">
     <div class="kpi"><div class="l">Орташа балл</div><div class="v">${fmt(S.avg)}<small> / ${MAX.total}</small></div><div class="d">${P?deltaHtml(S.avg-P.avg)+' '+esc(prev.label)+' емтиханымен салыстырғанда':'&nbsp;'}</div></div>
     <div class="kpi"><div class="l">Барлық шекті балдан өткендер</div><div class="v">${pct(S.pass)}</div><div class="d">${P?deltaHtml((S.pass-P.pass)*100,0,' п.')+' ':''}${S.present-S.risk} оқушы / ${S.present}</div></div>
     <div class="kpi"><div class="l">Қауіп тобы</div><div class="v ${S.risk?'down':''}">${S.risk}</div><div class="d">шекті балдың кем дегенде біреуінен өтпеген</div></div>
     <div class="kpi"><div class="l">Қатысқандар</div><div class="v">${S.present}<small> / ${S.n}</small></div><div class="d">${S.absent?`${S.absent} оқушы қатыспаған`:'барлығы қатысқан'}</div></div>
     <div class="kpi"><div class="l">Ең жоғары балл</div><div class="v">${S.max??'—'}</div><div class="d">${T.total} баллдан жоғары: ${pct(S.over50)}</div></div>
   </div>`;
-  // Мектеп бойынша жалпы есеп
-  h+=reportHtml(list,clsLbl);
-  // Динамика
-  const dyn=list.map(e=>summarize(filterCls(e.rows)));
-  const cats=list.map(e=>e.label);
-  h+=`<div class="secttl" id="sec-dyn">Динамика</div><div class="grid g2">`;
-  h+=chartCard('chAvg','Орташа балл динамикасы',`${esc(clsLbl)}, барлық ${esc(u.tab)} емтихандары бойынша`,legendHtml([{name:'Орташа балл',color:'var(--s1)'},{name:`Шекті балл (${T.total})`,dash:true}]),
-      tableHtml(['Емтихан','Қатысқаны','Орташа','Өткендер %','Қауіп тобы'],list.map((e,i)=>[e.label,dyn[i].present,fmt(dyn[i].avg),pct(dyn[i].pass),dyn[i].risk])));
-  h+=chartCard('chPass','Шекті балдан өткендер үлесі',`Жалпы ≥ ${T.total}, ОС/МС/ҚТ ≥ ${T.os}/${T.ms}/${T.kt}, бейіндік пәндер ≥ ${T.prof}`,'',null);
-  h+=`</div>`;
-  charts.push({id:'chAvg',fn:el=>lineChart(el,{cats,series:[{name:'Орташа балл',color:'var(--s1)',values:dyn.map(d=>d.avg)}],yMax:MAX.total,ref:{v:T.total,label:`шекті балл ${T.total}`},aria:'Орташа балл динамикасы'})});
-  charts.push({id:'chPass',fn:el=>lineChart(el,{cats,series:[{name:'Өткендер',color:'var(--s3)',values:dyn.map(d=>d.pass==null?null:d.pass*100)}],yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'—':Math.round(v)+'%',aria:'Өткендер үлесі'})});
-
   // Сыныптар
   const allCls=classesOf(u.grade).filter(c=>list.some(e=>e.rows.some(r=>r.cls===c)));
-  const clsSeries=list.map((e,i)=>({name:e.label,color:color(i),values:allCls.map(c=>summarize(e.rows.filter(r=>r.cls===c)).avg)}));
   const clsPass=allCls.map(c=>summarize(ex.rows.filter(r=>r.cls===c)));
-  h+=`<div class="secttl" id="sec-cls">Сыныптар бойынша</div><div class="grid g2">`;
-  h+=chartCard('chCls','Сыныптардың орташа балы','Әр емтихан бөлек түспен',legendHtml(clsSeries.map(s=>({name:s.name,color:s.color}))),
-     tableHtml(['Сынып',...list.map(e=>e.label)],allCls.map((c,ci)=>[c,...clsSeries.map(s=>fmt(s.values[ci]))])));
+  h+=`<div class="secttl" id="sec-cls">Сыныптар бойынша</div><div>`;
   h+=`<div class="card"><h2>Сыныптар рейтингі — ${esc(ex.label)}</h2><p class="sub">Орташа балл және шекті балдан өткендер үлесі</p>${
      hbars(allCls.map((c,i)=>({c,s:clsPass[i]})).filter(x=>x.s.present).sort((a,b)=>b.s.avg-a.s.avg).map(x=>({label:x.c,value:x.s.avg,max:MAX.total,text:fmt(x.s.avg),color:'var(--s1)',tip:`${x.c}\nОрташа: ${fmt(x.s.avg)}\nӨткендер: ${pct(x.s.pass)} (${x.s.present-x.s.risk}/${x.s.present})\nҚауіп тобы: ${x.s.risk}`})))
   }<details class="tbl"><summary>Кесте түрінде көру</summary>${tableHtml(['Сынып','Қатысқаны','Орташа','Ең жоғары','Өткендер %','Қауіп тобы'],allCls.map((c,i)=>[c,clsPass[i].present,fmt(clsPass[i].avg),clsPass[i].max??'—',pct(clsPass[i].pass),clsPass[i].risk]))}</details></div>`;
   h+=`</div>`;
-  charts.push({id:'chCls',fn:el=>barChart(el,{cats:allCls,series:clsSeries,yMax:MAX.total,ref:{v:T.total,label:`шекті балл ${T.total}`},aria:'Сыныптардың орташа балы'})});
-
-  // Пәндер
-  const subjNow=subjectAvgs(rows);
-  const subjKeys=subjNow.map(s=>s.key);
-  const subjSeries=list.map((e,i)=>{ const sa=subjectAvgs(filterCls(e.rows)); return {name:e.label,color:color(i),values:subjKeys.map(k=>{const x=sa.find(s=>s.key===k); return x&&x.avg!=null? x.avg/x.max*100 : null;})}; });
-  h+=`<div class="secttl" id="sec-subj">Пәндер бойынша</div><div class="grid g2">`;
-  h+=chartCard('chSubj','Пәндердің орындалу пайызы','Орташа балл ÷ максимум балл (ОС, МС — 10; ҚТ — 20; бейіндік — 50)',legendHtml(subjSeries.map(s=>({name:s.name,color:s.color}))),
-     tableHtml(['Пән',...list.map(e=>e.label)],subjNow.map((s,si)=>[esc(s.full),...subjSeries.map(se=>se.values[si]==null?'—':Math.round(se.values[si])+'%')])));
-  h+=`<div class="card"><h2>Пәндер — ${esc(ex.label)}</h2><p class="sub">Орташа балл / максимум · тапсырғандар саны</p>${
-     hbars(subjNow.filter(s=>s.avg!=null).map(s=>({label:s.label,full:s.full,value:s.avg,max:s.max,text:`${fmt(s.avg)} / ${s.max}`,color:s.avg/s.max<0.4?'var(--crit)':'var(--s1)',tip:`${s.full}\nОрташа: ${fmt(s.avg)} / ${s.max} (${pct(s.avg/s.max)})\nТапсырғаны: ${s.n}`})))
-  }<p class="note" style="margin-top:10px"><span class="chip bad">қызыл</span> — орындалу 40%-дан төмен пәндер</p></div>`;
-  h+=`</div>`;
-  charts.push({id:'chSubj',fn:el=>barChart(el,{cats:subjNow.map(s=>shortLbl(s.label)),tip:(ci,si,v)=>`${subjNow[ci].full}\n${subjSeries[si].name}: ${Math.round(v)}%`,series:subjSeries,yMax:100,yFmt:v=>v+'%',vFmt:v=>v==null?'—':Math.round(v)+'%',aria:'Пәндер'})});
 
   // Деңгейлер
   h+=levelsHtml(ex,rows,allCls);
@@ -764,8 +740,8 @@ function drawTeach(){
 /* ================= Жалпы кесте ================= */
 function renderPivot(){
   const u=state.ui, list=examsOf(u.tab,u.grade); if(!list.length) return '';
-  return `<h2 class="bigsec" id="sec-pivot">Жалпы кесте <small>Барлық оқушы × барлық ${esc(u.tab)} емтихандары, әр пән бойынша</small></h2>
-  <div class="card"><div class="row-actions"><input type="search" id="pvQ" placeholder="Аты-жөні бойынша іздеу…" value="${esc(u.pvQ)}" style="min-width:260px"><button class="btn" id="pvCsv">⬇ Excel-ге жүктеу (CSV)</button><span class="note" id="pvCnt"></span></div>
+  return `<h2 class="bigsec" style="margin-top:0">Жалпы тізім <small>${u.cls==='all'?u.grade+'-сыныптар':esc(u.cls)} · барлық ${esc(u.tab)} емтихандарының жалпы балы. Емтиханды толық көру үшін жоғарыдағы батырманы басыңыз.</small></h2>
+  <div class="card"><div class="row-actions"><input type="search" id="pvQ" placeholder="Аты-жөні бойынша іздеу…" value="${esc(u.pvQ)}" style="min-width:260px"><label class="f"><input type="checkbox" id="pvFull" ${u.pvFull?'checked':''}> Пәндер бойынша да көрсету</label><button class="btn" id="pvCsv">⬇ Excel-ге жүктеу (CSV)</button><span class="note" id="pvCnt"></span></div>
   <div class="scroll" id="pvTable" style="max-height:640px"></div></div>`;
 }
 function pivotData(){
@@ -780,12 +756,24 @@ function pivotData(){
 }
 function drawPivot(){
   const el=$('#pvTable'); if(!el) return;
+  if(!state.ui.pvFull) return drawPivotShort(el);
   const {list,st,groups}=pivotData();
   const val=(s,ei,g)=>{ const r=s.rows[ei]; if(!r) return ''; if(r.absent) return '<span class="note">–</span>'; return lvCell(g[0],g[2](r,s)??null); };
   el.innerHTML=`<table class="pv"><thead><tr><th class="sticky" rowspan="2">Аты-жөні</th><th rowspan="2">Сынып</th><th rowspan="2">Бейіндік пәндер</th>${groups.map(g=>`<th class="g" colspan="${list.length}">${g[1]}</th>`).join('')}</tr>
     <tr>${groups.map(()=>list.map((e,i)=>`<th class="${i===0?'g':''}" style="font-weight:500">${esc(e.label)}</th>`).join('')).join('')}</tr></thead><tbody>${
     st.map(s=>`<tr class="click" data-sid="${esc(s.sid)}"><td class="sticky">${esc(s.name)}</td><td>${s.cls}</td><td class="note" style="text-align:left">${esc(s.profs.map(shortLbl).join(' + '))}</td>${groups.map(g=>list.map((e,ei)=>`<td class="${ei===0?'g':''}">${val(s,ei,g)}</td>`).join('')).join('')}</tr>`).join('')}</tbody></table>`;
   $('#pvCnt').textContent=`${st.length} оқушы · «–» — қатыспаған`;
+  el.querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>openStudent(state.ui.grade,tr.dataset.sid));
+}
+function drawPivotShort(el){
+  const {list,st}=pivotData();
+  const tot=r=>!r?'':r.absent?'<span class="note">–</span>':lvCell('total',r.total);
+  const chg=s=>{ const p=s.rows.filter(r=>r&&!r.absent&&r.total!=null); return p.length>1?deltaHtml(p[p.length-1].total-p[p.length-2].total,0):'<span class="note">—</span>'; };
+  const st2=s=>{ const p=[...s.rows].reverse().find(r=>r&&!r.absent); if(!p) return ''; const f=fails(p); return f.length?`<span class="chip bad" title="${esc(f.join(', '))}">⚠ қауіп</span>`:'<span class="chip ok">✓ өтті</span>'; };
+  el.innerHTML=`<table class="pv"><thead><tr><th class="note">#</th><th class="sticky">Аты-жөні</th><th>Сынып</th><th>Бейіндік пәндер</th>${list.map((e,i)=>`<th class="${i===0?'g':''}">${esc(e.label)}</th>`).join('')}<th class="g">Өзгеріс</th><th>Соңғы емтихан</th></tr></thead><tbody>${
+    st.map((s,i)=>`<tr class="click" data-sid="${esc(s.sid)}"><td class="note">${i+1}</td><td class="sticky">${esc(s.name)}</td><td>${s.cls}</td><td class="note" style="text-align:left">${esc(s.profs.map(shortLbl).join(' + '))}</td>${list.map((e,ei)=>`<td class="${ei===0?'g':''}">${tot(s.rows[ei])}</td>`).join('')}<td class="g">${chg(s)}</td><td>${st2(s)}</td></tr>`).join('')}
+    <tr><td></td><td class="sticky"><b>Орташа</b></td><td></td><td></td>${list.map((e,ei)=>`<td class="${ei===0?'g':''}"><b>${fmt(avg(st.map(s=>s.rows[ei]&&!s.rows[ei].absent?s.rows[ei].total:null)))}</b></td>`).join('')}<td class="g"></td><td></td></tr></tbody></table>`;
+  $('#pvCnt').textContent=`${st.length} оқушы · «–» — қатыспаған · оқушыны басып, табелін ашыңыз`;
   el.querySelectorAll('tr[data-sid]').forEach(tr=>tr.onclick=()=>openStudent(state.ui.grade,tr.dataset.sid));
 }
 function exportPivotCsv(){
@@ -971,7 +959,7 @@ function openSettings(){
 function bindPage(){
   const s=$('#search'); if(s){ s.oninput=()=>{state.ui.search=s.value; renderStudentTable();}; renderStudentTable(); }
   const ts=$('#tSubj'); if(ts){ ts.onchange=()=>{state.ui.subj=ts.value; drawTeach();}; $('#tSort').onchange=e=>{state.ui.subjSort=e.target.value; drawTeach();}; drawTeach(); }
-  const pq=$('#pvQ'); if(pq){ pq.oninput=()=>{state.ui.pvQ=pq.value; drawPivot();}; $('#pvCsv').onclick=exportPivotCsv; drawPivot(); }
+  const pq=$('#pvQ'); if(pq){ pq.oninput=()=>{state.ui.pvQ=pq.value; drawPivot();}; $('#pvCsv').onclick=exportPivotCsv; $('#pvFull').onchange=e=>{state.ui.pvFull=e.target.checked; drawPivot();}; drawPivot(); }
   $('#app').querySelectorAll('a[data-sid]').forEach(a=>a.onclick=e=>{e.preventDefault(); openStudent(state.ui.grade,a.dataset.sid);});
   const a=$('#cmpA'), b=$('#cmpB'); if(a){ a.onchange=()=>{state.ui.cmpA=a.value; if(state.ui.cmpB===a.value) state.ui.cmpB=null; render();}; b.onchange=()=>{state.ui.cmpB=b.value; render();}; }
 }
